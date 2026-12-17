@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO-DOME // 環境汚染×人狼</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0d0d11',
+                            850: '#131319',
+                            800: '#1a1a22',
+                            700: '#262631',
+                        },
+                        neonpink: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070709;
+            color: #f4f4f6;
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262631;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .panel-surface {
+            background: rgba(19, 19, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .pink-accent-glow {
+            box-shadow: 0 0 24px -4px rgba(14, 165, 233, 0.45);
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(14, 165, 233, 0.4); }
+            50% { border-color: rgba(56, 189, 248, 0.95); }
+        }
+        .animate-smog {
+            animation: pulse-border 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern min-h-screen flex flex-col">
+
+    <!-- カスタムSVGロゴ定義（再利用用テンプレート） -->
+    <template id="eco-dome-logo-template">
+        <svg viewBox="0 0 400 400" class="w-full h-full drop-shadow-[0_0_18px_rgba(56,189,248,0.45)]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#070709" stop-opacity="0.95"/>
+                </radialGradient>
+                <clipPath id="leftHalf">
+                    <rect x="0" y="0" width="200" height="400"/>
+                </clipPath>
+                <clipPath id="rightHalf">
+                    <rect x="200" y="0" width="200" height="400"/>
+                </clipPath>
+            </defs>
+
+            <circle cx="200" cy="185" r="155" fill="url(#bgGlow)" stroke="#1e293b" stroke-width="3"/>
+
+            <g clip-path="url(#leftHalf)">
+                <circle cx="200" cy="185" r="145" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.85"/>
+                <path d="M200 40 L120 95 L155 165 L200 130 Z M120 95 L65 160 L155 165 Z M65 160 L75 235 L155 165 Z M155 165 L75 235 L145 275 Z M155 165 L145 275 L200 240 Z" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.65"/>
+                <path d="M115 245 Q115 215 115 205" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M115 215 C95 210 85 190 105 182 C118 178 120 198 115 215 Z" fill="#38bdf8" opacity="0.9"/>
+                <path d="M115 210 C135 205 145 188 126 180 C115 176 113 195 115 210 Z" fill="#7dd3fc" opacity="0.9"/>
+                <path d="M158 242 C145 238 140 225 152 220 C160 217 161 230 158 242 Z" fill="#38bdf8" opacity="0.8"/>
+                <path d="M158 238 C170 234 176 222 165 218 C158 215 156 227 158 238 Z" fill="#7dd3fc" opacity="0.8"/>
+                <circle cx="48" cy="145" r="9" fill="#38bdf8" opacity="0.7"/>
+                <circle cx="35" cy="162" r="5" fill="#38bdf8" opacity="0.5"/>
+            </g>
+
+            <g clip-path="url(#rightHalf)">
+                <circle cx="200" cy="185" r="145" fill="#09090d" stroke="#334155" stroke-width="2.5"/>
+                <path d="M295 245 L300 185 L312 185 L316 245 Z M322 245 L326 175 L338 175 L342 245 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                <path d="M306 180 Q315 150 335 140 Q355 130 365 105" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+                <rect x="272" y="218" width="24" height="34" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                <line x1="272" y1="229" x2="296" y2="229" stroke="#38bdf8" stroke-width="1.2"/>
+                <line x1="272" y1="241" x2="296" y2="241" stroke="#38bdf8" stroke-width="1.2"/>
+                <path d="M210 235 L218 165 L235 135 L248 162 L268 158 L278 132 L288 168 L292 215 L268 242 L232 245 Z" fill="#050507" stroke="#38bdf8" stroke-width="1.8"/>
+                <polygon points="234,182 248,187 236,192" fill="#38bdf8"/>
+                <polygon points="274,182 260,187 272,192" fill="#38bdf8"/>
+                <path d="M238 216 L243 226 L248 216 L254 225 L260 216 L265 226 L270 216" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+            </g>
+
+            <line x1="200" y1="30" x2="200" y2="330" stroke="#38bdf8" stroke-width="2.5" opacity="0.9"/>
+            <g transform="translate(200, 185)">
+                <polygon points="-32,-32 32,32" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                <polygon points="32,-32 -32,32" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="24" fill="#070709" stroke="#38bdf8" stroke-width="3"/>
+                <circle cx="0" cy="-9" r="7" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+                <circle cx="-8" cy="6" r="7" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+                <circle cx="8" cy="6" r="7" fill="none" stroke="#7dd3fc" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="3" fill="#38bdf8"/>
+            </g>
+
+            <g font-family="'Noto Sans JP', sans-serif" font-weight="900" text-anchor="middle">
+                <text x="200" y="132" font-size="68" fill="#070709" stroke="#38bdf8" stroke-width="7" stroke-linejoin="round" letter-spacing="2">環境汚染</text>
+                <text x="200" y="132" font-size="68" fill="#f8fafc" letter-spacing="2">環境汚染</text>
+
+                <text x="200" y="294" font-size="64" fill="#070709" stroke="#38bdf8" stroke-width="7" stroke-linejoin="round" letter-spacing="1">人狼ゲーム</text>
+                <text x="200" y="294" font-size="64" fill="#f8fafc" letter-spacing="1">人狼ゲーム</text>
+            </g>
+
+            <text x="200" y="336" font-family="'Inter', sans-serif" font-weight="900" font-size="22" fill="#38bdf8" text-anchor="middle" letter-spacing="4">ECO-DOME</text>
+            <text x="200" y="356" font-family="'Inter', sans-serif" font-weight="700" font-size="11" fill="#cbd5e1" text-anchor="middle" letter-spacing="2">THE POLLUTION WEREWOLF GAME</text>
+        </svg>
+    </template>
+
+    <!-- オープニングスプラッシュ画面 -->
+    <div id="opening-overlay" class="fixed inset-0 z-50 bg-obsidian-950 flex flex-col items-center justify-center p-6 transition-opacity duration-700">
+        <div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+        <div class="absolute w-96 h-96 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center max-w-md w-full space-y-5">
+            <div id="opening-logo-slot" class="w-60 h-60 sm:w-72 sm:h-72 relative flex items-center justify-center"></div>
+
+            <div class="w-full max-w-xs space-y-2">
+                <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+                    <div id="opening-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-300" style="width: 15%"></div>
+                </div>
+                <div id="opening-status-text" class="text-[11px] font-mono text-sky-400/80">INITIALIZING DOME NETWORK...</div>
+            </div>
+
+            <button onclick="dismissOpening()" class="px-5 py-2 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-xs font-bold text-zinc-400 hover:text-white transition">
+                SKIP ▸
+            </button>
+        </div>
+    </div>
+
+    <!-- 初回ログイン時：イラスト付き簡単ルールチュートリアルモーダル（スキップあり） -->
+    <div id="onboarding-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <div class="panel-surface rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-sky-400/40 shadow-2xl space-y-6 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold tracking-widest text-sky-400 uppercase px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30">
+                    WELCOME GUIDE // <span id="onboard-step-indicator">1 / 3</span>
+                </span>
+                <button onclick="finishOnboarding()" class="text-xs font-bold text-zinc-400 hover:text-white px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 transition">
+                    スキップ ✕
+                </button>
+            </div>
+
+            <div id="onboard-illustration" class="w-full h-44 rounded-2xl bg-obsidian-950 border border-zinc-800 flex items-center justify-center p-4"></div>
+
+            <div class="text-center space-y-2">
+                <h3 id="onboard-title" class="text-xl font-black text-white"></h3>
+                <p id="onboard-desc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+                <div class="flex gap-2">
+                    <span id="onboard-dot-0" class="w-2.5 h-2.5 rounded-full bg-sky-400 transition"></span>
+                    <span id="onboard-dot-1" class="w-2.5 h-2.5 rounded-full bg-zinc-700 transition"></span>
+                    <span id="onboard-dot-2" class="w-2.5 h-2.5 rounded-full bg-zinc-700 transition"></span>
+                </div>
+                <div class="flex gap-2">
+                    <button id="onboard-prev-btn" onclick="prevOnboardStep()" class="hidden px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-300 transition">戻る</button>
+                    <button id="onboard-next-btn" onclick="nextOnboardStep()" class="px-6 py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold shadow-lg shadow-sky-500/25 transition">
+                        次へ →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- カスタム通知トースト -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- カスタム確認モーダル -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="panel-surface rounded-2xl max-w-md w-full p-6 border border-zinc-800 shadow-2xl">
+            <h3 id="confirm-title" class="text-lg font-bold text-white mb-2">確認</h3>
+            <p id="confirm-message" class="text-sm text-zinc-300 mb-6 leading-relaxed whitespace-pre-line"></p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-sm font-medium transition">キャンセル</button>
+                <button id="confirm-ok-btn" class="px-5 py-2 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-sm font-bold transition shadow-lg shadow-neonpink-500/20">実行する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ルールブック・役職一覧モーダル -->
+    <div id="rules-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="panel-surface rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col border border-zinc-800 shadow-2xl">
+            <div class="flex items-center justify-between p-5 border-b border-zinc-800">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-neonpink-500"></span>
+                    <h2 class="text-lg font-extrabold tracking-wide text-white">ECO-DOME // 公式ルール＆配役データ</h2>
+                </div>
+                <button onclick="toggleRulesModal(false)" class="p-2 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 text-zinc-400 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-6 text-sm text-zinc-300 leading-relaxed">
+                <div class="bg-obsidian-950/80 p-4 rounded-xl border border-zinc-800/80">
+                    <h3 class="text-white font-bold mb-1.5 flex items-center gap-2">
+                        <span class="text-neonpink-500">01.</span> 勝利条件と基本ルール
+                    </h3>
+                    <p>地球最後のクリーン都市「エコ・ドーム」を舞台にした心理戦。<br>
+                    ・<strong class="text-emerald-400">エコ市民陣営の勝利</strong>：紛れ込んだ「環境破壊テロリスト」を全員追放する。<br>
+                    ・<strong class="text-neonpink-500">テロリスト陣営の勝利</strong>：市民数（ミュータント除く）がテロリストと同数以下になる、または都市の<strong class="text-white">「汚染度ゲージ」が100%以上</strong>になる。<br>
+                    ・<strong class="text-amber-400">第三陣営（ミュータント）の勝利</strong>：昼の投票で追放された瞬間に<strong>単独勝ち抜け勝利！</strong>（ただし置き土産として汚染度が+30%上昇する）。</p>
+                </div>
+
+                <div class="bg-obsidian-950/80 p-4 rounded-xl border border-zinc-800/80">
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">
+                        <span class="text-neonpink-500">02.</span> 汚染度ゲージ変動ルール（初期0% / 100%崩壊）
+                    </h3>
+                    <ul class="space-y-1.5 list-disc list-inside text-zinc-300">
+                        <li><strong>昼の追放投票</strong>：誰かが追放されると <span class="text-rose-400 font-bold">+15%</span>（ミュータント追放時はさらに+30%で計+45%）</li>
+                        <li><strong>昼の「エコ宣言」全員成功</strong>：生存者全員が被らないエコ行動を1回宣言できると翌朝 <span class="text-emerald-400 font-bold">-10%</span></li>
+                        <li><strong>テロリストの夜「不法投棄」</strong>：夜の襲撃をスキップして選択すると <span class="text-rose-400 font-bold">+30%</span></li>
+                        <li><strong>植林ボランティアの能力</strong>：ゲーム中1回、昼の議論開始時に宣言すると <span class="text-emerald-400 font-bold">-20%</span></li>
+                        <li><strong class="text-amber-400">スモッグ警報（80%以上）</strong>：環境調査員の調査が<strong>50%の確率で失敗（結果が「不明」）</strong>になる！</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold mb-2.5 flex items-center gap-2">
+                        <span class="text-neonpink-500">03.</span> 登場役職一覧
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
+                            <div class="font-bold text-emerald-400 mb-1">🌿 エコ市民（市民陣営）</div>
+                            <p class="text-xs text-zinc-400">特殊能力なし。推理とエコ宣言で街を守る。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
+                            <div class="font-bold text-emerald-400 mb-1">🔍 環境調査員（市民陣営 / 占い師）</div>
+                            <p class="text-xs text-zinc-400">毎晩1人を調査し「テロリスト」か「そうでないか（市民・ミュータント）」を知る。初日調査あり。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
+                            <div class="font-bold text-neonpink-500 mb-1">🏭 環境破壊テロリスト（テロリスト陣営）</div>
+                            <p class="text-xs text-zinc-400">毎晩「1人を襲撃して脱落させる」か、襲撃を諦めて「不法投棄（汚染度+30%）」のどちらかを選ぶ。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
+                            <div class="font-bold text-amber-400 mb-1">🦊 ミュータント（6人〜 / 第三陣営）</div>
+                            <p class="text-xs text-zinc-400">昼の投票で追放されたら即座に勝ち抜け勝利！追放時、汚染度+30%上昇。夜の襲撃で死亡すると敗北。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
+                            <div class="font-bold text-sky-400 mb-1">♻️ リサイクル業者（7人〜ランダム枠 / 霊媒）</div>
+                            <p class="text-xs text-zinc-400">昼に追放された人が「テロリスト」だったか「そうでないか」を夜に知る。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
+                            <div class="font-bold text-sky-400 mb-1">🛡️ グリーン・ガード（7人〜ランダム枠 / 狩人）</div>
+                            <p class="text-xs text-zinc-400">毎晩1人を指定し、テロリストの夜の襲撃から守る。</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800 md:col-span-2">
+                            <div class="font-bold text-sky-400 mb-1">🌲 植林ボランティア（7人〜ランダム枠）</div>
+                            <p class="text-xs text-zinc-400">ゲーム中1回だけ、昼の議論フェーズ中に宣言して汚染度を即座に -20% 下げる。（※7人以上では上記3種の特殊役職から抽選で1〜2枚が非公開で投入されます）</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-obsidian-950/80 p-4 rounded-xl border border-zinc-800/80 overflow-x-auto">
+                    <h3 class="text-white font-bold mb-2 flex items-center gap-2">
+                        <span class="text-neonpink-500">04.</span> 人数別配役テーブル（4〜10人）
+                    </h3>
+                    <table class="w-full text-xs text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-zinc-800 text-zinc-400">
+                                <th class="py-2 px-2">人数</th>
+                                <th class="py-2 px-2">エコ市民陣営</th>
+                                <th class="py-2 px-2">テロリスト陣営</th>
+                                <th class="py-2 px-2">第三陣営</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-zinc-800/60">
+                            <tr><td class="py-2 px-2 font-bold text-white">4人</td><td class="py-2 px-2">市民×2, 調査員×1</td><td class="py-2 px-2 text-neonpink-400">テロリスト×1</td><td class="py-2 px-2">—</td></tr>
+                            <tr><td class="py-2 px-2 font-bold text-white">5人</td><td class="py-2 px-2">市民×2, 調査員×1</td><td class="py-2 px-2 text-neonpink-400">テロリスト×2</td><td class="py-2 px-2">—</td></tr>
+                            <tr><td class="py-2 px-2 font-bold text-white">6人</td><td class="py-2 px-2">市民×2, 調査員×1</td><td class="py-2 px-2 text-neonpink-400">テロリスト×2</td><td class="py-2 px-2 text-amber-400">ミュータント×1</td></tr>
+                            <tr><td class="py-2 px-2 font-bold text-white">7人</td><td class="py-2 px-2">市民×2, 調査員×1, 特殊×1(抽選)</td><td class="py-2 px-2 text-neonpink-400">テロリスト×2</td><td class="py-2 px-2 text-amber-400">ミュータント×1</td></tr>
+                            <tr><td class="py-2 px-2 font-bold text-white">8人</td><td class="py-2 px-2">市民×3, 調査員×1, 特殊×1(抽選)</td><td class="py-2 px-2 text-neonpink-400">テロリスト×2</td><td class="py-2 px-2 text-amber-400">ミュータント×1</td></tr>
+                            <tr><td class="py-2 px-2 font-bold text-white">9人</td><td class="py-2 px-2">市民×3, 調査員×1, 特殊×2(抽選)</td><td class="py-2 px-2 text-neonpink-400">テロリスト×2</td><td class="py-2 px-2 text-amber-400">ミュータント×1</td></tr>
+                            <tr><td class="py-2 px-2 font-bold text-white">10人</td><td class="py-2 px-2">市民×3, 調査員×1, 特殊×2(抽選)</td><td class="py-2 px-2 text-neonpink-400">テロリスト×3</td><td class="py-2 px-2 text-amber-400">ミュータント×1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- トップナビゲーションバー -->
+    <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-obsidian-950/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="handleHeaderLogoClick()">
+                <div id="header-logo-slot" class="w-11 h-11 shrink-0"></div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-base sm:text-lg tracking-wider text-white">環境汚染人狼ゲーム</span>
+                        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-neonpink-500/15 text-neonpink-400 border border-neonpink-500/30">ECO-DOME</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 hidden sm:block">THE POLLUTION WEREWOLF GAME</p>
+                </div>
+            </div>
+
+            <div id="header-user-actions" class="hidden flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleRulesModal(true)" class="px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-neonpink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>ルール</span>
+                </button>
+
+                <button id="nav-social-btn" onclick="switchMainView('social')" class="px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span class="hidden sm:inline">フレンド</span>
+                </button>
+
+                <button id="nav-profile-btn" onclick="switchMainView('profile')" class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-zinc-800 transition">
+                    <img id="header-avatar" src="https://placehold.co/64x64/18181b/38bdf8?text=U" alt="Avatar" class="w-7 h-7 rounded-lg object-cover border border-zinc-700">
+                    <div class="text-left hidden md:block">
+                        <div id="header-nickname" class="text-xs font-bold text-white leading-tight">読み込み中...</div>
+                        <div id="header-title" class="text-[10px] text-neonpink-400 font-medium leading-tight">新米ドーム住民</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツエリア -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- 初期ローディング画面 -->
+        <div id="view-loading" class="flex flex-col items-center justify-center py-24">
+            <div class="w-12 h-12 rounded-2xl border-2 border-zinc-800 border-t-neonpink-500 animate-spin mb-4"></div>
+            <p class="text-sm text-zinc-400 font-medium tracking-wide">エコ・ドーム ネットワークに接続中...</p>
+        </div>
+
+        <!-- ⓪ メールアドレス＆Google＆ゲスト認証ビュー -->
+        <div id="view-auth" class="hidden max-w-md mx-auto py-4">
+            <div class="panel-surface rounded-3xl p-6 sm:p-8 border border-zinc-800 shadow-2xl space-y-5">
+                <div class="flex flex-col items-center text-center space-y-1.5">
+                    <div id="auth-logo-slot" class="w-32 h-32"></div>
+                    <p class="text-xs text-zinc-400">アカウントでログインすると、どの端末からでも戦績・称号・フレンドを引き継げます。</p>
+                </div>
+
+                <!-- ログイン / 新規登録 タブ切替 -->
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-obsidian-950 border border-zinc-800">
+                    <button type="button" id="tab-auth-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-neonpink-500 text-white text-xs font-bold transition">
+                        ログイン
+                    </button>
+                    <button type="button" id="tab-auth-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-zinc-400 hover:text-white text-xs font-bold transition">
+                        新規アカウント作成
+                    </button>
+                </div>
+
+                <form onsubmit="handleEmailAuthSubmit(event)" class="space-y-3.5">
+                    <div id="auth-nickname-field" class="hidden">
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">ニックネーム（ゲーム内で表示）</label>
+                        <input id="auth-nickname-input" type="text" maxlength="16" placeholder="例：エコナイト" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">メールアドレス</label>
+                        <input id="auth-email-input" type="email" required placeholder="player@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">パスワード（6文字以上）</label>
+                        <input id="auth-password-input" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-sm text-white">
+                    </div>
+
+                    <div id="auth-error-msg" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300"></div>
+
+                    <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-bold text-sm transition shadow-lg shadow-sky-500/25">
+                        ログインして入室
+                    </button>
+                </form>
+
+                <div class="relative flex py-0.5 items-center">
+                    <div class="flex-grow border-t border-zinc-800"></div>
+                    <span class="flex-shrink mx-3 text-[11px] text-zinc-500 font-bold">OR</span>
+                    <div class="flex-grow border-t border-zinc-800"></div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button type="button" onclick="handleGoogleLogin()" class="w-full py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-900 font-bold text-sm transition flex items-center justify-center gap-2.5 shadow-md">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                        </svg>
+                        <span>Google (Gmail) でログイン</span>
+                    </button>
+
+                    <!-- ゲスト入室セクション -->
+                    <div class="p-3.5 rounded-2xl bg-obsidian-950/90 border border-zinc-800 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-zinc-200">⚡ ログインせずにお試しプレイ</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">戦績保存なし</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input id="guest-nickname-input" type="text" maxlength="14" placeholder="ゲスト用ニックネーム（任意）" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-zinc-800 focus:border-sky-400 focus:outline-none text-xs text-white">
+                            <button type="button" onclick="handleGuestEnter()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-xs font-bold text-sky-300 shrink-0 transition">
+                                ゲスト入室
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-amber-400/90 leading-snug">
+                            ※ゲスト入室ではアカウントに戦績・称号・アイコン等の記録は残りません。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-1 border-t border-zinc-800/80 text-center">
+                    <button type="button" onclick="toggleRulesModal(true)" class="text-xs text-sky-400 hover:underline font-medium">
+                        ログイン前にルール・役職一覧を確認する →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ① ロビービュー（ルーム一覧・作成・マッチング） -->
+        <div id="view-lobby" class="hidden space-y-6">
+            <!-- ゲストモード忠告バナー -->
+            <div id="guest-warning-banner" class="hidden p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/40 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs text-amber-200">
+                    <span class="text-base">⚠️</span>
+                    <span>現在<strong>ゲストモード</strong>でプレイ中です。アカウントに戦績・称号・フレンドの記録は残りません。</span>
+                </div>
+                <button onclick="switchGuestToAccount()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-black text-xs transition shrink-0">
+                    アカウント登録して記録を残す
+                </button>
+            </div>
+
+            <div class="panel-surface rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-zinc-800/90">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-neonpink-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-300">
+                            <span class="w-2 h-2 rounded-full bg-neonpink-500 animate-pulse"></span>
+                            4〜10人対応 / リアルタイムオンライン人狼
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                            都市を浄化するか、<span class="text-neonpink-500">汚染で崩壊</span>させるか。
+                        </h1>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                            議論中の「エコ宣言」で汚染度を下げつつ、潜伏する環境破壊テロリストを追放せよ。公開ルームでのランダム対戦、または合言葉（パスワード）を使った仲間内対戦が可能です。
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                        <button onclick="quickPublicMatch()" class="px-6 py-3.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-bold text-sm transition shadow-lg shadow-neonpink-500/25 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            <span>公開マッチに即参加</span>
+                        </button>
+                        <button onclick="openCreateRoomModal()" class="px-6 py-3.5 rounded-xl bg-obsidian-800 hover:bg-zinc-700 text-white font-bold text-sm border border-zinc-700 transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 text-neonpink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            <span>ルームを作成</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <span class="w-1.5 h-5 rounded-full bg-neonpink-500"></span>
+                            募集中・進行中の公開ルーム
+                        </h2>
+                        <span id="public-room-count" class="text-xs font-medium text-zinc-400">0 ルーム</span>
+                    </div>
+                    <div id="public-rooms-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-zinc-600"></span>
+                        非公開ルーム（パスワード入室）
+                    </h2>
+                    <div class="panel-surface rounded-2xl p-5 border border-zinc-800 space-y-4">
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            友達やグループで決めた同じパスワードを入力すると、専用の非公開ルームへ直接入室できます。
+                        </p>
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">ルームパスワード（合言葉）</label>
+                            <input id="private-join-password" type="text" maxlength="20" placeholder="例: eco2026" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-sm text-white placeholder-zinc-600">
+                        </div>
+                        <button onclick="joinPrivateRoomByPassword()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-neonpink-500 text-white font-bold text-sm transition">
+                            パスワードで検索して入室
+                        </button>
+                    </div>
+
+                    <div class="panel-surface rounded-2xl p-5 border border-zinc-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider">YOUR PROFILE</span>
+                            <button onclick="switchMainView('profile')" class="text-xs text-neonpink-400 hover:underline font-medium">編集・戦績詳細 →</button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img id="lobby-card-avatar" src="https://placehold.co/80x80/18181b/38bdf8?text=U" class="w-12 h-12 rounded-xl object-cover border border-zinc-700">
+                            <div>
+                                <div id="lobby-card-title" class="text-[11px] font-bold text-neonpink-400">新米ドーム住民</div>
+                                <div id="lobby-card-name" class="text-base font-bold text-white">プレイヤー</div>
+                                <div id="lobby-card-stats" class="text-xs text-zinc-400 mt-0.5">0勝 / 0戦</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ルーム作成モーダル -->
+        <div id="create-room-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+            <div class="panel-surface rounded-2xl max-w-md w-full p-6 border border-zinc-800 shadow-2xl space-y-5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-white">新規ルーム作成</h3>
+                    <button onclick="closeCreateRoomModal()" class="text-zinc-400 hover:text-white">✕</button>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1.5">ルーム名</label>
+                        <input id="create-room-name" type="text" maxlength="24" placeholder="誰でも歓迎！エコ会議" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1.5">公開設定</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" id="btn-type-public" onclick="setRoomCreateType('public')" class="py-2.5 px-3 rounded-xl border border-neonpink-500 bg-neonpink-500/15 text-white text-xs font-bold transition">
+                                🌐 公開ルーム
+                            </button>
+                            <button type="button" id="btn-type-private" onclick="setRoomCreateType('private')" class="py-2.5 px-3 rounded-xl border border-zinc-800 bg-obsidian-950 text-zinc-400 text-xs font-bold transition">
+                                🔒 非公開（パスワード）
+                            </button>
+                        </div>
+                    </div>
+                    <div id="create-room-password-box" class="hidden">
+                        <label class="block text-xs font-semibold text-neonpink-400 mb-1.5">合言葉（パスワード）を設定</label>
+                        <input id="create-room-password" type="text" maxlength="20" placeholder="同じパスワードの人だけ入室可能" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-neonpink-500/50 focus:border-neonpink-500 focus:outline-none text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1.5">最大参加人数（4〜10人）</label>
+                        <select id="create-room-max" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-sm text-white">
+                            <option value="4">4人（市民2・調査1・テロ1）</option>
+                            <option value="5">5人（市民2・調査1・テロ2）</option>
+                            <option value="6" selected>6人（市民2・調査1・テロ2・ミュータント1）</option>
+                            <option value="7">7人（+ランダム特殊役職1）</option>
+                            <option value="8">8人（+ランダム特殊役職1）</option>
+                            <option value="9">9人（+ランダム特殊役職2）</option>
+                            <option value="10">10人（テロ3・ランダム特殊役職2）</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button onclick="closeCreateRoomModal()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-bold">キャンセル</button>
+                    <button onclick="submitCreateRoom()" class="px-6 py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold shadow-lg shadow-neonpink-500/20">ルームを作成して入室</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ② ゲームルームビュー（待機室 ＋ ゲーム本編 ＋ マッチ限定チャット） -->
+        <div id="view-room" class="hidden space-y-4">
+            <div class="panel-surface rounded-2xl p-4 border border-zinc-800 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="leaveCurrentRoom()" class="px-3 py-2 rounded-xl bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 text-xs font-bold transition">
+                        ← 退出
+                    </button>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="room-badge-type" class="text-[10px] font-bold px-2 py-0.5 rounded bg-neonpink-500/20 text-neonpink-400 border border-neonpink-500/30">PUBLIC</span>
+                            <h2 id="room-title-display" class="font-bold text-white text-sm sm:text-base">ルーム名</h2>
+                        </div>
+                        <p id="room-sub-info" class="text-xs text-zinc-400">参加者待機中...</p>
+                    </div>
+                </div>
+
+                <div id="pollution-gauge-container" class="flex-1 max-w-md min-w-[240px] bg-obsidian-950 p-3 rounded-xl border border-zinc-800">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="font-bold text-zinc-300 flex items-center gap-1.5">
+                            <span>都市汚染度ゲージ</span>
+                            <span id="smog-warning-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[10px] font-extrabold animate-pulse">⚠ スモッグ警報(調査50%失敗)</span>
+                        </span>
+                        <span id="pollution-value-text" class="font-black text-sm text-emerald-400">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-zinc-900 rounded-full overflow-hidden p-0.5 border border-zinc-800">
+                        <div id="pollution-bar-fill" class="h-full rounded-full transition-all duration-700 bg-gradient-to-r from-emerald-500 via-amber-400 to-neonpink-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-7 space-y-4">
+                    <div id="my-role-banner" class="hidden panel-surface rounded-2xl p-4 border border-neonpink-500/40 bg-gradient-to-r from-obsidian-900 to-obsidian-850">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-neonpink-400 mb-0.5">YOUR ASSIGNED ROLE // あなたの役職</div>
+                                <div class="flex items-center gap-2">
+                                    <h3 id="my-role-name" class="text-lg sm:text-xl font-black text-white">🌿 エコ市民</h3>
+                                    <span id="my-role-team" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">エコ市民陣営</span>
+                                </div>
+                                <p id="my-role-desc" class="text-xs text-zinc-300 mt-1 leading-relaxed"></p>
+                                <div id="my-teammates-info" class="hidden mt-2 text-xs font-bold text-neonpink-400 bg-neonpink-500/10 px-3 py-1.5 rounded-lg border border-neonpink-500/20"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="game-action-panel" class="panel-surface rounded-2xl p-5 border border-zinc-800 space-y-4">
+                        <div id="phase-waiting-ui" class="space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h3 class="font-bold text-white text-base">メンバー集結中</h3>
+                                    <p class="text-xs text-zinc-400">4人〜10人でゲームを開始できます。人数が足りない場合はAI住民を追加してすぐ遊べます。</p>
+                                </div>
+                                <div id="host-controls" class="hidden flex flex-wrap gap-2">
+                                    <button onclick="addBotPlayer()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
+                                        + AI住民を追加
+                                    </button>
+                                    <button onclick="startGameMatch()" class="px-5 py-2 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold shadow-lg shadow-neonpink-500/25 transition">
+                                        ゲーム開始！
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="phase-day-ui" class="hidden space-y-4">
+                            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                                <div>
+                                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">DAY PHASE // 議論＆エコ宣言</span>
+                                    <h3 id="day-header-title" class="text-lg font-black text-white">1日目・昼のエコ会議</h3>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-[11px] text-zinc-400">エコ宣言達成状況</div>
+                                    <div id="eco-progress-text" class="text-sm font-black text-emerald-400">0 / 0 人完了</div>
+                                </div>
+                            </div>
+
+                            <div id="forester-skill-box" class="hidden p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-xs font-bold text-emerald-300">🌲 植林ボランティア特殊能力（ゲーム中1回）</div>
+                                    <p class="text-[11px] text-zinc-300">今すぐ植林宣言を行い、都市の汚染度を即座に -20% 下げます。</p>
+                                </div>
+                                <button id="btn-use-forester" onclick="useForesterAbility()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-obsidian-950 font-black text-xs shrink-0 transition">
+                                    植林宣言 (-20%)
+                                </button>
+                            </div>
+
+                            <div id="eco-declaration-box" class="bg-obsidian-950 p-4 rounded-xl border border-zinc-800 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-white">🌱 あなたの「エコ宣言」（1人1回・他プレイヤーと被り禁止）</span>
+                                    <span class="text-[11px] text-zinc-400">全員被らず達成で翌朝 -10%</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <input id="eco-custom-input" type="text" maxlength="60" placeholder="例：マイバッグを持参してレジ袋を断りました！" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-xs text-white">
+                                    <button onclick="submitEcoDeclaration()" class="px-4 py-2 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-bold text-xs shrink-0 transition">
+                                        宣言する
+                                    </button>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] text-zinc-400 mb-1.5">セリフ集からワンタップ入力：</div>
+                                    <div class="flex gap-1.5 mb-2">
+                                        <button onclick="renderEcoPresets('clean')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-emerald-300 font-semibold">🌿 王道クリーン</button>
+                                        <button onclick="renderEcoPresets('rp')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-sky-300 font-semibold">🎭 世界観RP</button>
+                                        <button onclick="renderEcoPresets('bluff')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-neonpink-400 font-semibold">🔥 揺さぶり・疑心暗鬼</button>
+                                    </div>
+                                    <div id="eco-preset-list" class="max-h-28 overflow-y-auto space-y-1 pr-1"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <div class="text-xs font-bold text-zinc-400">本日のエコ宣言ログ</div>
+                                <div id="eco-declarations-log" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+                            </div>
+
+                            <div id="day-host-next" class="hidden pt-2 border-t border-zinc-800 flex justify-end">
+                                <button onclick="advanceToVotePhase()" class="px-5 py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold shadow-lg shadow-neonpink-500/20 transition">
+                                    議論終了 → 夕方（追放投票）へ進む
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="phase-vote-ui" class="hidden space-y-4">
+                            <div class="border-b border-zinc-800 pb-3">
+                                <span class="text-xs font-bold text-neonpink-400 uppercase tracking-wider">EVENING PHASE // 追放投票</span>
+                                <h3 id="vote-header-title" class="text-lg font-black text-white">ドームから追放する1名を投票</h3>
+                                <p class="text-xs text-zinc-400 mt-0.5">追放が行われると汚染度が +15% 上昇します。（ミュータント追放時はさらに+30%＆単独勝利）</p>
+                            </div>
+                            <div id="vote-candidates-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                            <div id="vote-status-text" class="text-xs text-zinc-400 text-center py-1"></div>
+                        </div>
+
+                        <div id="phase-night-ui" class="hidden space-y-4">
+                            <div class="border-b border-zinc-800 pb-3">
+                                <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">NIGHT PHASE // 夜の隠密行動</span>
+                                <h3 id="night-header-title" class="text-lg font-black text-white">エコ・ドームに夜が訪れました</h3>
+                            </div>
+                            <div id="night-private-report" class="hidden p-3.5 rounded-xl bg-obsidian-950 border border-neonpink-500/40 text-xs text-white leading-relaxed"></div>
+                            <div id="night-action-controls" class="space-y-2.5"></div>
+                            <div id="night-status-text" class="text-xs text-zinc-400 text-center py-1"></div>
+                        </div>
+
+                        <div id="phase-ended-ui" class="hidden space-y-4">
+                            <div class="p-5 rounded-2xl bg-gradient-to-br from-obsidian-950 to-zinc-900 border border-neonpink-500/50 text-center space-y-2">
+                                <div class="text-xs font-bold tracking-widest text-neonpink-400 uppercase">MATCH RESULT</div>
+                                <h3 id="result-winner-banner" class="text-2xl font-black text-white">エコ市民陣営の勝利！</h3>
+                                <p id="result-reason-text" class="text-xs text-zinc-300"></p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="text-xs font-bold text-zinc-400">全プレイヤーの正体公開</div>
+                                <div id="result-roles-reveal" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                            </div>
+                            <div id="ended-host-controls" class="hidden flex justify-center pt-2">
+                                <button onclick="resetRoomToLobby()" class="px-6 py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold transition">
+                                    同じメンバーで次の試合へ（待機室に戻る）
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-surface rounded-2xl p-5 border border-zinc-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">PLAYERS IN DOME</h3>
+                            <span id="room-player-count" class="text-xs font-bold text-white">0 / 6</span>
+                        </div>
+                        <div id="room-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="panel-surface rounded-2xl p-4 border border-zinc-800 flex flex-col h-56">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800">
+                            <span class="text-xs font-bold text-neonpink-400 flex items-center gap-1.5">
+                                <span>🎙️ GM（ゲームマスター）進行アナウンス</span>
+                            </span>
+                        </div>
+                        <div id="gm-log-feed" class="flex-1 overflow-y-auto space-y-2 text-xs pr-1"></div>
+                    </div>
+
+                    <div class="panel-surface rounded-2xl p-4 border border-zinc-800 flex flex-col h-96">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800">
+                            <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span>ルーム限定リアルタイムチャット</span>
+                            </span>
+                            <span class="text-[10px] text-zinc-500">※この試合の参加者のみ閲覧可能</span>
+                        </div>
+                        <div id="room-chat-feed" class="flex-1 overflow-y-auto space-y-2.5 pr-1 mb-3"></div>
+                        <form onsubmit="sendRoomChatMessage(event)" class="flex gap-2">
+                            <input id="room-chat-input" type="text" maxlength="120" placeholder="ニックネームで発言・推理を共有..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-xs text-white">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-bold text-xs transition shrink-0">
+                                送信
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ③ プロフィール・戦績・称号・アイコン設定ビュー -->
+        <div id="view-profile" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-black text-white flex items-center gap-2">
+                    <span class="w-2 h-6 rounded-full bg-neonpink-500"></span>
+                    アカウント・戦績・称号カスタマイズ
+                </h2>
+                <button onclick="switchMainView('lobby')" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">← ロビーへ戻る</button>
+            </div>
+
+            <!-- ゲストモード忠告（プロフィール画面） -->
+            <div id="profile-guest-notice" class="hidden p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs text-amber-200 leading-relaxed">
+                    <strong>⚠️ ゲストプレイ中の注意：</strong>現在アカウントにログインしていないため、<strong>戦績・解放した称号・アップロードしたアイコン・フレンド情報は保存されません</strong>（ページを閉じるとリセットされます）。
+                </div>
+                <button onclick="switchGuestToAccount()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-black text-xs shrink-0 transition">
+                    ログイン / 新規作成へ
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="panel-surface rounded-2xl p-6 border border-zinc-800 space-y-5">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="relative group">
+                            <img id="profile-avatar-preview" src="https://placehold.co/160x160/18181b/38bdf8?text=USER" class="w-28 h-28 rounded-2xl object-cover border-2 border-neonpink-500/60 shadow-lg">
+                            <label for="avatar-file-input" class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 rounded-2xl flex flex-col items-center justify-center cursor-pointer transition text-xs font-bold text-white">
+                                <span>画像を変更</span>
+                                <span class="text-[10px] text-zinc-300 font-normal mt-0.5">タップで選択</span>
+                            </label>
+                            <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                        </div>
+                        <p class="text-[11px] text-zinc-400 mt-2">※画像は自動で正方形に最適化されます</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1">ログイン状態 / メールアドレス</label>
+                            <div id="profile-email-display" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-zinc-800 text-xs text-zinc-400 truncate">---</div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1">ニックネーム</label>
+                            <input id="profile-nickname-input" type="text" maxlength="16" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1">あなたのフレンドID（タップでコピー）</label>
+                            <div onclick="copyMyFriendId()" class="w-full px-3.5 py-2 rounded-xl bg-obsidian-950 border border-zinc-800 hover:border-neonpink-500 cursor-pointer flex items-center justify-between text-xs font-mono text-zinc-300">
+                                <span id="profile-uid-display" class="truncate">---</span>
+                                <span class="text-neonpink-400 font-sans font-bold ml-2 shrink-0">COPY</span>
+                            </div>
+                        </div>
+                        <button onclick="saveProfileChanges()" class="w-full py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-bold text-sm transition shadow-lg shadow-neonpink-500/20">
+                            プロフィールを保存
+                        </button>
+                        <div id="profile-saved-banner" class="hidden p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs font-bold text-center">
+                            ✓ プロフィールを保存しました！
+                        </div>
+                        <div class="pt-3 border-t border-zinc-800/80 flex flex-col gap-2">
+                            <button onclick="openOnboardingModal()" class="w-full py-2 rounded-xl bg-obsidian-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-bold text-sky-400 transition">
+                                📖 ルールガイド（イラスト解説）を再表示
+                            </button>
+                            <button id="profile-logout-btn" onclick="handleLogout()" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-500/40 text-xs font-bold text-zinc-400 hover:text-rose-300 transition">
+                                ログアウト（別アカウントでログイン）
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 space-y-6">
+                    <div class="panel-surface rounded-2xl p-6 border border-zinc-800 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-white">通算バトル戦績</h3>
+                            <span id="equipped-title-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-neonpink-500/15 text-neonpink-400 border border-neonpink-500/30">装備中: 新米ドーム住民</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800 text-center">
+                                <div class="text-[11px] text-zinc-400">総試合数</div>
+                                <div id="stat-total-games" class="text-2xl font-black text-white mt-0.5">0</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800 text-center">
+                                <div class="text-[11px] text-zinc-400">通算勝利数</div>
+                                <div id="stat-total-wins" class="text-2xl font-black text-neonpink-400 mt-0.5">0</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800 text-center">
+                                <div class="text-[11px] text-zinc-400">市民陣営 勝利</div>
+                                <div id="stat-citizen-wins" class="text-2xl font-black text-emerald-400 mt-0.5">0</div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800 text-center">
+                                <div class="text-[11px] text-zinc-400">テロリスト 勝利</div>
+                                <div id="stat-terrorist-wins" class="text-2xl font-black text-rose-400 mt-0.5">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-surface rounded-2xl p-6 border border-zinc-800 space-y-4">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">獲得称号コレクション</h3>
+                            <p class="text-xs text-zinc-400 mt-0.5">勝利数や特定の役職で勝利すると新しい称号が解放されます。</p>
+                        </div>
+                        <div id="titles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ④ フレンド機能ビュー -->
+        <div id="view-social" class="hidden max-w-4xl mx-auto space-y-6">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-black text-white flex items-center gap-2">
+                    <span class="w-2 h-6 rounded-full bg-neonpink-500"></span>
+                    フレンドリスト＆プレイヤー検索
+                </h2>
+                <button onclick="switchMainView('lobby')" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">← ロビーへ戻る</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="panel-surface rounded-2xl p-5 border border-zinc-800 space-y-4 h-fit">
+                    <h3 class="text-sm font-bold text-white">フレンドを追加</h3>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        相手の「フレンドID」を入力して登録すると、相手の戦績や装備中の称号をいつでもチェックできます。
+                    </p>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">相手のフレンドID</label>
+                        <input id="friend-id-input" type="text" placeholder="IDを貼り付け..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-xs text-white font-mono">
+                    </div>
+                    <button onclick="addFriendById()" class="w-full py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-bold text-xs transition">
+                        フレンド登録する
+                    </button>
+                </div>
+
+                <div class="md:col-span-2 panel-surface rounded-2xl p-5 border border-zinc-800 space-y-4">
+                    <h3 class="text-sm font-bold text-white">登録済みフレンド一覧</h3>
+                    <div id="friends-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Firebase SDK & ゲームコアロジック -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // あなたのFirebaseプロジェクト設定（組み込み済み）
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'eco-dome-default';
+        const firebaseConfig = {
+            apiKey: "AIzaSyC4xm1kEpWIQwLdKh9FD2_aILvIpbphK5A",
+            authDomain: "aaaaa-eddd1.firebaseapp.com",
+            projectId: "aaaaa-eddd1",
+            storageBucket: "aaaaa-eddd1.firebasestorage.app",
+            messagingSenderId: "131580318138",
+            appId: "1:131580318138:web:f2ceb9fa2ca545aad84d83",
+            measurementId: "G-TQVFH846Q2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let isGuestMode = false;
+        let myProfile = null;
+        let currentRoomId = null;
+        let currentRoomData = null;
+        let roomUnsubscribe = null;
+        let chatUnsubscribe = null;
+        let roomsListUnsubscribe = null;
+        let createRoomType = 'public';
+        let pendingAvatarDataUrl = null;
+        let authMode = 'login';
+        let pendingNewAccountNickname = null;
+        let isNewRegistrationFlow = false;
+        let currentOnboardStep = 0;
+
+        function mountBrandLogos() {
+            const tpl = document.getElementById('eco-dome-logo-template');
+            if (!tpl) return;
+            ['opening-logo-slot', 'header-logo-slot', 'auth-logo-slot'].forEach(slotId => {
+                const slot = document.getElementById(slotId);
+                if (slot) {
+                    slot.innerHTML = '';
+                    slot.appendChild(tpl.content.cloneNode(true));
+                }
+            });
+        }
+
+        const ONBOARDING_SLIDES = [
+            {
+                title: '1. クリーン都市を守り抜け！',
+                desc: '地球最後の都市「エコ・ドーム」に潜む【環境破壊テロリスト】を全員追放すれば市民陣営の勝利！逆に市民がテロリストと同数以下になるか、都市が汚染されると敗北します。',
+                svg: `<svg viewBox="0 0 320 140" class="w-full h-full">
+                    <circle cx="95" cy="75" r="46" fill="#0c4a6e" fill-opacity="0.35" stroke="#38bdf8" stroke-width="2.5"/>
+                    <path d="M95 29 L65 55 L80 90 L110 90 L125 55 Z" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.7"/>
+                    <path d="M95 95 L95 72 M95 78 C83 74 80 62 90 58 C97 56 98 68 95 78 Z M95 75 C107 71 110 60 100 56 C93 54 92 66 95 75 Z" fill="#38bdf8" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="95" y="133" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">🌿 エコ市民陣営</text>
+                    <text x="160" y="80" fill="#f8fafc" font-size="16" font-weight="900" text-anchor="middle">VS</text>
+                    <circle cx="225" cy="75" r="46" fill="#18181b" stroke="#f43f5e" stroke-width="2.5"/>
+                    <path d="M205 95 L212 55 L222 42 L228 55 L238 42 L245 55 L248 95 Z" fill="#09090b" stroke="#38bdf8" stroke-width="1.5"/>
+                    <polygon points="217,66 225,69 218,72" fill="#38bdf8"/>
+                    <polygon points="239,66 231,69 238,72" fill="#38bdf8"/>
+                    <text x="225" y="133" fill="#fb7185" font-size="11" font-weight="bold" text-anchor="middle">🏭 テロリスト陣営</text>
+                </svg>`
+            },
+            {
+                title: '2. 都市の「汚染度ゲージ」に注意！',
+                desc: '追放投票(+15%)やテロリストの夜の不法投棄(+30%)で汚染度が上昇し、100%で都市崩壊（テロリスト勝利）！昼の議論で生存者全員が被らない「エコ宣言」をすると翌朝-10%浄化できます。',
+                svg: `<svg viewBox="0 0 320 140" class="w-full h-full">
+                    <rect x="30" y="42" width="260" height="24" rx="12" fill="#18181b" stroke="#334155" stroke-width="2"/>
+                    <rect x="34" y="46" width="195" height="16" rx="8" fill="url(#gaugeGrad)"/>
+                    <defs>
+                        <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#10b981"/>
+                            <stop offset="60%" stop-color="#f59e0b"/>
+                            <stop offset="100%" stop-color="#38bdf8"/>
+                        </linearGradient>
+                    </defs>
+                    <text x="160" y="28" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">汚染度ゲージ（80%以上でスモッグ警報 / 100%で崩壊）</text>
+                    <rect x="35" y="82" width="115" height="38" rx="10" fill="#064e3b" fill-opacity="0.4" stroke="#10b981" stroke-width="1.5"/>
+                    <text x="92" y="105" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">🌱 全員エコ宣言 -10%</text>
+                    <rect x="170" y="82" width="115" height="38" rx="10" fill="#4c0519" fill-opacity="0.4" stroke="#f43f5e" stroke-width="1.5"/>
+                    <text x="227" y="105" fill="#fda4af" font-size="11" font-weight="bold" text-anchor="middle">☣️ 不法投棄 +30%</text>
+                </svg>`
+            },
+            {
+                title: '3. 特殊役職と第三陣営の駆け引き！',
+                desc: '毎晩正体を調べる【環境調査員】や、6人以上で登場する第三陣営【ミュータント（昼に追放されると単独勝ち抜け勝利＆汚染+30%）】など、スリリングな心理戦が楽しめます！',
+                svg: `<svg viewBox="0 0 320 140" class="w-full h-full">
+                    <rect x="20" y="25" width="86" height="90" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                    <circle cx="63" cy="58" r="14" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                    <line x1="73" y1="68" x2="83" y2="78" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                    <text x="63" y="100" fill="#e0f2fe" font-size="10" font-weight="bold" text-anchor="middle">🔍 環境調査員</text>
+
+                    <rect x="117" y="25" width="86" height="90" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                    <polygon points="160,42 146,66 174,66" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+                    <circle cx="160" cy="58" r="3" fill="#fbbf24"/>
+                    <text x="160" y="100" fill="#fef3c7" font-size="10" font-weight="bold" text-anchor="middle">🦊 ミュータント</text>
+
+                    <rect x="214" y="25" width="86" height="90" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                    <path d="M257 42 L271 48 L271 62 C271 71 257 78 257 78 C257 78 243 71 243 62 L243 48 Z" fill="none" stroke="#34d399" stroke-width="2.5"/>
+                    <text x="257" y="100" fill="#d1fae5" font-size="10" font-weight="bold" text-anchor="middle">🛡️ 特殊役職枠</text>
+                </svg>`
+            }
+        ];
+
+        window.openOnboardingModal = function() {
+            currentOnboardStep = 0;
+            renderOnboardingSlide();
+            const modal = document.getElementById('onboarding-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.finishOnboarding = function() {
+            const modal = document.getElementById('onboarding-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.nextOnboardStep = function() {
+            if (currentOnboardStep < ONBOARDING_SLIDES.length - 1) {
+                currentOnboardStep++;
+                renderOnboardingSlide();
+            } else {
+                finishOnboarding();
+            }
+        };
+
+        window.prevOnboardStep = function() {
+            if (currentOnboardStep > 0) {
+                currentOnboardStep--;
+                renderOnboardingSlide();
+            }
+        };
+
+        function renderOnboardingSlide() {
+            const slide = ONBOARDING_SLIDES[currentOnboardStep];
+            document.getElementById('onboard-step-indicator').textContent = `${currentOnboardStep + 1} / ${ONBOARDING_SLIDES.length}`;
+            document.getElementById('onboard-illustration').innerHTML = slide.svg;
+            document.getElementById('onboard-title').textContent = slide.title;
+            document.getElementById('onboard-desc').textContent = slide.desc;
+
+            [0, 1, 2].forEach(i => {
+                const dot = document.getElementById(`onboard-dot-${i}`);
+                if (dot) {
+                    dot.className = i === currentOnboardStep
+                        ? 'w-2.5 h-2.5 rounded-full bg-sky-400 transition'
+                        : 'w-2.5 h-2.5 rounded-full bg-zinc-700 transition';
+                }
+            });
+
+            const prevBtn = document.getElementById('onboard-prev-btn');
+            const nextBtn = document.getElementById('onboard-next-btn');
+            prevBtn.classList.toggle('hidden', currentOnboardStep === 0);
+            nextBtn.textContent = currentOnboardStep === ONBOARDING_SLIDES.length - 1 ? 'ゲームを始める！' : '次へ →';
+        }
+
+        const ECO_PRESETS = {
+            clean: [
+                "買い物には必ずマイバッグを持参して、レジ袋は1枚ももらっていません！",
+                "ペットボトルはキャップとラベルを綺麗に剥がして、分別回収に出しました！",
+                "使っていない部屋の電気とコンセントは、こまめに抜いて節電しています！",
+                "マイボトルに水を入れて持ち歩いているので、プラスチックごみはゼロです！",
+                "歯磨きや洗顔の間は、必ず蛇口を閉めて節水しています！",
+                "移動は車を使わず、すべて自転車と徒歩でCO2を削減しています！",
+                "エアコンの設定温度は夏は28度、冬は20度を徹底しています！"
+            ],
+            rp: [
+                "昨晩は生ゴミをコンポストに入れて、自宅のベランダ菜園の肥料にしました！",
+                "破れた靴下は捨てずに縫い直して、もう3年も履き続けています！",
+                "昨日の夕食は冷蔵庫の残り物をすべて使い切り、食品ロスをゼロにしました！",
+                "お風呂の残り湯は洗濯機と庭の水やりに再利用しています！",
+                "割り箸は使わず、常にマイ箸をポケットに入れて持ち歩いています！",
+                "古新聞と段ボールを紐で綺麗に縛って、今朝リサイクルステーションに出しました！",
+                "プラスチック製のストローは断り、ステンレス製のマイストローを使っています！"
+            ],
+            bluff: [
+                "私は昨日、落ちていた空き缶を拾ってゴミ箱に入れました！（……あなたが捨てたんじゃないですよね？）",
+                "私は地産地消の地元野菜しか食べません！輸送コストのCO2まで計算しています！",
+                "スマホの画面の明るさを最低にして、バッテリー消費と充電回数を減らしています！",
+                "紙のレシートは断り、すべて電子レシートにして森林伐採を防いでいます！",
+                "洋服はファストファッションを買わず、古着屋でリユース品だけを選んでいます！",
+                "シャワーは3分以内で済ませています！長風呂してガスを無駄遣いしている怪しい人は誰ですか？"
+            ]
+        };
+
+        const ROLES_META = {
+            citizen: {
+                id: 'citizen',
+                name: '🌿 エコ市民',
+                team: 'citizen',
+                teamLabel: 'エコ市民陣営',
+                badgeClass: 'bg-emerald-500/20 text-emerald-300',
+                desc: '特殊能力なし。議論での推理と、被らない「エコ宣言」で街の汚染を防ぎ、テロリストを追放しよう。'
+            },
+            investigator: {
+                id: 'investigator',
+                name: '🔍 環境調査員',
+                team: 'citizen',
+                teamLabel: 'エコ市民陣営',
+                badgeClass: 'bg-emerald-500/20 text-emerald-300',
+                desc: '毎晩1人を調査し「テロリスト」か「そうでないか（市民・ミュータント）」を知る。（※汚染度80%以上のスモッグ警報時は50%で調査失敗）'
+            },
+            terrorist: {
+                id: 'terrorist',
+                name: '🏭 環境破壊テロリスト',
+                team: 'terrorist',
+                teamLabel: 'テロリスト陣営',
+                badgeClass: 'bg-neonpink-500/20 text-neonpink-400',
+                desc: '毎晩「市民1人を襲撃して脱落させる」か、襲撃を諦めて「不法投棄（汚染度+30%）」のどちらかを選ぶ。'
+            },
+            mutant: {
+                id: 'mutant',
+                name: '🦊 ミュータント',
+                team: 'mutant',
+                teamLabel: '第三陣営',
+                badgeClass: 'bg-amber-500/20 text-amber-300',
+                desc: '昼の投票で追放されたら即座に単独勝ち抜け勝利！追放時、置き土産として汚染度が+30%上昇する（夜の襲撃で死亡すると敗北）。'
+            },
+            recycler: {
+                id: 'recycler',
+                name: '♻️ リサイクル業者',
+                team: 'citizen',
+                teamLabel: 'エコ市民陣営',
+                badgeClass: 'bg-sky-500/20 text-sky-300',
+                desc: '昼の投票で追放された人物が「テロリスト」だったか「そうでないか」を夜に確認できる。'
+            },
+            guard: {
+                id: 'guard',
+                name: '🛡️ グリーン・ガード',
+                team: 'citizen',
+                teamLabel: 'エコ市民陣営',
+                badgeClass: 'bg-sky-500/20 text-sky-300',
+                desc: '毎晩1人を指定し、テロリストの夜の襲撃から護衛して守る。'
+            },
+            forester: {
+                id: 'forester',
+                name: '🌲 植林ボランティア',
+                team: 'citizen',
+                teamLabel: 'エコ市民陣営',
+                badgeClass: 'bg-sky-500/20 text-sky-300',
+                desc: 'ゲーム中1回だけ、昼の議論フェーズ中に宣言ボタンを押して汚染度を即座に -20% 下げる。'
+            }
+        };
+
+        const TITLES_CATALOG = [
+            { id: 'newcomer', name: '新米ドーム住民', desc: 'エコ・ドームへようこそ（初期称号）', check: (s) => true },
+            { id: 'first_win', name: '初勝利の開拓者', desc: '通算1勝を達成する', check: (s) => (s.wins || 0) >= 1 },
+            { id: 'veteran_5', name: 'ドームの守護神', desc: '通算5勝を達成する', check: (s) => (s.wins || 0) >= 5 },
+            { id: 'citizen_hero', name: 'クリーンシティの英雄', desc: 'エコ市民陣営で3回勝利する', check: (s) => (s.citizenWins || 0) >= 3 },
+            { id: 'detective_ace', name: '真理を暴く調査官', desc: '環境調査員で勝利する', check: (s) => (s.roleWins?.investigator || 0) >= 1 },
+            { id: 'eco_terror', name: 'スモッグの支配者', desc: '環境破壊テロリストで勝利する', check: (s) => (s.terroristWins || 0) >= 1 },
+            { id: 'mutant_trickster', name: '混沌のトリックスター', desc: 'ミュータントで単独勝ち抜け勝利する', check: (s) => (s.roleWins?.mutant || 0) >= 1 },
+            { id: 'green_guardian', name: '鉄壁の環境防衛隊', desc: 'グリーン・ガードまたは植林ボランティアで勝利する', check: (s) => ((s.roleWins?.guard || 0) + (s.roleWins?.forester || 0)) >= 1 }
+        ];
+
+        let openingTimerIds = [];
+        window.dismissOpening = function() {
+            openingTimerIds.forEach(id => clearTimeout(id));
+            openingTimerIds = [];
+            const overlay = document.getElementById('opening-overlay');
+            if (!overlay || overlay.classList.contains('hidden')) return;
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 650);
+        };
+
+        function runOpeningSequence() {
+            const bar = document.getElementById('opening-progress-bar');
+            const status = document.getElementById('opening-status-text');
+            if (!bar || !status) return;
+
+            const steps = [
+                { delay: 200, width: '42%', text: 'SCANNING BIO-HAZARD SENSORS...' },
+                { delay: 750, width: '78%', text: 'CONNECTING TO ECO-DOME MAINFRAME...' },
+                { delay: 1300, width: '100%', text: 'SYSTEM READY.' }
+            ];
+
+            steps.forEach(s => {
+                openingTimerIds.push(setTimeout(() => {
+                    bar.style.width = s.width;
+                    status.textContent = s.text;
+                }, s.delay));
+            });
+
+            openingTimerIds.push(setTimeout(() => {
+                dismissOpening();
+            }, 1900));
+        }
+
+        async function initApp() {
+            mountBrandLogos();
+            runOpeningSequence();
+        }
+
+        window.switchAuthTab = function(mode) {
+            authMode = mode;
+            const tabLogin = document.getElementById('tab-auth-login');
+            const tabReg = document.getElementById('tab-auth-register');
+            const nickField = document.getElementById('auth-nickname-field');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            const errBox = document.getElementById('auth-error-msg');
+            errBox.classList.add('hidden');
+
+            if (mode === 'login') {
+                tabLogin.className = 'py-2 rounded-lg bg-neonpink-500 text-white text-xs font-bold transition';
+                tabReg.className = 'py-2 rounded-lg text-zinc-400 hover:text-white text-xs font-bold transition';
+                nickField.classList.add('hidden');
+                submitBtn.textContent = 'ログインして入室';
+            } else {
+                tabReg.className = 'py-2 rounded-lg bg-neonpink-500 text-white text-xs font-bold transition';
+                tabLogin.className = 'py-2 rounded-lg text-zinc-400 hover:text-white text-xs font-bold transition';
+                nickField.classList.remove('hidden');
+                submitBtn.textContent = 'アカウントを作成して始める';
+            }
+        };
+
+        window.handleEmailAuthSubmit = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email-input').value.trim();
+            const password = document.getElementById('auth-password-input').value;
+            const nickname = document.getElementById('auth-nickname-input').value.trim();
+            const errBox = document.getElementById('auth-error-msg');
+            const submitBtn = document.getElementById('auth-submit-btn');
+
+            errBox.classList.add('hidden');
+            submitBtn.disabled = true;
+
+            try {
+                if (authMode === 'register') {
+                    if (!nickname) {
+                        throw new Error('ニックネームを入力してください。');
+                    }
+                    pendingNewAccountNickname = nickname;
+                    isNewRegistrationFlow = true;
+                    await createUserWithEmailAndPassword(auth, email, password);
+                } else {
+                    isNewRegistrationFlow = false;
+                    await signInWithEmailAndPassword(auth, email, password);
+                }
+            } catch (err) {
+                isNewRegistrationFlow = false;
+                let msg = '認証に失敗しました。入力内容を確認してください。';
+                if (err.code === 'auth/email-already-in-use') msg = 'このメールアドレスは既に登録されています。ログインをお試しください。';
+                else if (err.code === 'auth/invalid-email') msg = '正しいメールアドレス形式で入力してください。';
+                else if (err.code === 'auth/weak-password') msg = 'パスワードは6文字以上で設定してください。';
+                else if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') msg = 'メールアドレスまたはパスワードが正しくありません。';
+                else if (err.message) msg = err.message;
+
+                errBox.textContent = msg;
+                errBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        };
+
+        window.handleGoogleLogin = async function() {
+            const errBox = document.getElementById('auth-error-msg');
+            errBox.classList.add('hidden');
+            try {
+                const provider = new GoogleAuthProvider();
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                let msg = 'Googleログインに失敗しました。公開URLの場合はFirebaseの「Authentication」＞「設定」＞「承認済みドメイン」にURLを追加してください。';
+                if (err.code === 'auth/popup-closed-by-user') msg = 'ログイン画面が閉じられました。';
+                errBox.textContent = msg;
+                errBox.classList.remove('hidden');
+            }
+        };
+
+        // ゲストとしてログインなしで入室する処理（忠告確認付き）
+        window.handleGuestEnter = async function() {
+            const ok = await showConfirm(
+                '⚠️ ゲスト入室のご注意',
+                'アカウントにログインせずにゲストとして入室します。\n\n【重要】ゲストモードでは、試合の戦績・獲得した称号・アイコン画像・フレンドリストなどの記録はアカウントに保存されず、ページを閉じるとリセットされます。\n\nこのままゲストとして入室しますか？'
+            );
+            if (!ok) return;
+
+            const customNick = document.getElementById('guest-nickname-input')?.value.trim();
+            const randSuffix = Math.floor(1000 + Math.random() * 9000);
+            const guestName = customNick || `ゲスト_${randSuffix}`;
+
+            let guestUid = `guest_${Date.now()}_${randSuffix}`;
+            try {
+                const cred = await signInAnonymously(auth);
+                if (cred?.user?.uid) {
+                    guestUid = cred.user.uid;
+                }
+            } catch (e) {
+                // Firebase側で匿名認証が未有効化でもローカルゲストセッションとして動作させる
+            }
+
+            isGuestMode = true;
+            currentUser = { uid: guestUid, isAnonymous: true, email: null };
+            myProfile = {
+                uid: guestUid,
+                email: '',
+                nickname: guestName,
+                avatarUrl: `https://placehold.co/160x160/18181b/38bdf8?text=${encodeURIComponent(guestName.slice(0, 2))}`,
+                equippedTitle: 'ゲスト住民（未記録）',
+                friends: [],
+                stats: {
+                    games: 0,
+                    wins: 0,
+                    citizenWins: 0,
+                    terroristWins: 0,
+                    mutantWins: 0,
+                    roleWins: {}
+                },
+                createdAt: Date.now()
+            };
+
+            const headerActions = document.getElementById('header-user-actions');
+            if (headerActions) headerActions.classList.remove('hidden');
+
+            updateGuestWarningUI();
+            updateAccountUI();
+            subscribePublicRooms();
+            switchMainView('lobby');
+            showToast('ゲストとして入室しました（戦績は保存されません）', 'info');
+            openOnboardingModal();
+        };
+
+        window.switchGuestToAccount = async function() {
+            cleanupRoomListeners();
+            if (roomsListUnsubscribe) {
+                roomsListUnsubscribe();
+                roomsListUnsubscribe = null;
+            }
+            isGuestMode = false;
+            currentUser = null;
+            myProfile = null;
+            updateGuestWarningUI();
+            try {
+                await signOut(auth);
+            } catch (e) {}
+            const headerActions = document.getElementById('header-user-actions');
+            if (headerActions) headerActions.classList.add('hidden');
+            switchAuthTab('register');
+            switchMainView('auth');
+        };
+
+        function updateGuestWarningUI() {
+            const lobbyBanner = document.getElementById('guest-warning-banner');
+            const profileNotice = document.getElementById('profile-guest-notice');
+            const logoutBtn = document.getElementById('profile-logout-btn');
+            if (lobbyBanner) lobbyBanner.classList.toggle('hidden', !isGuestMode);
+            if (profileNotice) profileNotice.classList.toggle('hidden', !isGuestMode);
+            if (logoutBtn) {
+                logoutBtn.textContent = isGuestMode
+                    ? 'ゲスト終了（ログイン / 新規アカウント作成画面へ）'
+                    : 'ログアウト（別アカウントでログイン）';
+            }
+        }
+
+        window.handleLogout = async function() {
+            if (isGuestMode) {
+                switchGuestToAccount();
+                return;
+            }
+            const ok = await showConfirm('ログアウト確認', '現在のアカウントからログアウトしますか？（次回も同じメールアドレスとパスワードでログインできます）');
+            if (!ok) return;
+            cleanupRoomListeners();
+            if (roomsListUnsubscribe) {
+                roomsListUnsubscribe();
+                roomsListUnsubscribe = null;
+            }
+            isGuestMode = false;
+            updateGuestWarningUI();
+            await signOut(auth);
+            showToast('ログアウトしました', 'info');
+        };
+
+        window.handleHeaderLogoClick = function() {
+            if (currentUser) {
+                switchMainView('lobby');
+            }
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            const headerActions = document.getElementById('header-user-actions');
+            if (!user) {
+                if (isGuestMode && currentUser) return;
+                currentUser = null;
+                myProfile = null;
+                isGuestMode = false;
+                updateGuestWarningUI();
+                if (headerActions) headerActions.classList.add('hidden');
+                switchMainView('auth');
+                return;
+            }
+
+            if (user.isAnonymous) {
+                // handleGuestEnter側でセットアップ済みならそのまま維持
+                if (isGuestMode && myProfile) return;
+                isGuestMode = true;
+                currentUser = user;
+                const guestName = `ゲスト_${user.uid.slice(0, 4).toUpperCase()}`;
+                myProfile = {
+                    uid: user.uid,
+                    email: '',
+                    nickname: guestName,
+                    avatarUrl: `https://placehold.co/160x160/18181b/38bdf8?text=GS`,
+                    equippedTitle: 'ゲスト住民（未記録）',
+                    friends: [],
+                    stats: { games: 0, wins: 0, citizenWins: 0, terroristWins: 0, mutantWins: 0, roleWins: {} },
+                    createdAt: Date.now()
+                };
+                if (headerActions) headerActions.classList.remove('hidden');
+                updateGuestWarningUI();
+                updateAccountUI();
+                subscribePublicRooms();
+                switchMainView('lobby');
+                return;
+            }
+
+            isGuestMode = false;
+            updateGuestWarningUI();
+            currentUser = user;
+            if (headerActions) headerActions.classList.remove('hidden');
+            const isFirstTime = await loadOrCreateAccount(user);
+            subscribePublicRooms();
+            switchMainView('lobby');
+
+            if (isFirstTime || isNewRegistrationFlow) {
+                isNewRegistrationFlow = false;
+                openOnboardingModal();
+            }
+        });
+
+        async function loadOrCreateAccount(user) {
+            const uid = user.uid;
+            const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'profiles', uid);
+            const snap = await getDoc(profileRef);
+            if (snap.exists()) {
+                myProfile = snap.data();
+                updateAccountUI();
+                return false;
+            } else {
+                const defaultName = pendingNewAccountNickname || user.displayName?.slice(0, 14) || (user.email ? user.email.split('@')[0].slice(0, 14) : `住民_${uid.slice(0, 5).toUpperCase()}`);
+                pendingNewAccountNickname = null;
+                myProfile = {
+                    uid: uid,
+                    email: user.email || '',
+                    nickname: defaultName,
+                    avatarUrl: `https://placehold.co/160x160/18181b/38bdf8?text=${encodeURIComponent(defaultName.slice(0, 2))}`,
+                    equippedTitle: '新米ドーム住民',
+                    friends: [],
+                    stats: {
+                        games: 0,
+                        wins: 0,
+                        citizenWins: 0,
+                        terroristWins: 0,
+                        mutantWins: 0,
+                        roleWins: {}
+                    },
+                    createdAt: Date.now()
+                };
+                await setDoc(profileRef, myProfile);
+                updateAccountUI();
+                return true;
+            }
+        }
+
+        function updateAccountUI() {
+            if (!myProfile) return;
+            document.getElementById('header-avatar').src = myProfile.avatarUrl;
+            document.getElementById('header-nickname').textContent = myProfile.nickname;
+            document.getElementById('header-title').textContent = myProfile.equippedTitle || '新米ドーム住民';
+
+            document.getElementById('lobby-card-avatar').src = myProfile.avatarUrl;
+            document.getElementById('lobby-card-name').textContent = myProfile.nickname;
+            document.getElementById('lobby-card-title').textContent = myProfile.equippedTitle || '新米ドーム住民';
+            const s = myProfile.stats || { wins: 0, games: 0 };
+            document.getElementById('lobby-card-stats').textContent = isGuestMode
+                ? 'ゲストモード（戦績は保存されません）'
+                : `${s.wins || 0}勝 / ${s.games || 0}戦`;
+        }
+
+        function renderProfilePage() {
+            if (!myProfile) return;
+            updateGuestWarningUI();
+            document.getElementById('profile-avatar-preview').src = pendingAvatarDataUrl || myProfile.avatarUrl;
+            const emailEl = document.getElementById('profile-email-display');
+            if (emailEl) {
+                emailEl.textContent = isGuestMode
+                    ? 'ゲストモード（未ログイン・記録保存なし）'
+                    : (currentUser?.email || myProfile.email || '未設定');
+            }
+            document.getElementById('profile-nickname-input').value = myProfile.nickname;
+            document.getElementById('profile-uid-display').textContent = isGuestMode ? 'ゲストプレイ中は無効' : myProfile.uid;
+
+            const s = myProfile.stats || {};
+            document.getElementById('stat-total-games').textContent = s.games || 0;
+            document.getElementById('stat-total-wins').textContent = s.wins || 0;
+            document.getElementById('stat-citizen-wins').textContent = s.citizenWins || 0;
+            document.getElementById('stat-terrorist-wins').textContent = s.terroristWins || 0;
+            document.getElementById('equipped-title-badge').textContent = `装備中: ${myProfile.equippedTitle || '新米ドーム住民'}`;
+
+            const grid = document.getElementById('titles-grid');
+            grid.innerHTML = '';
+            TITLES_CATALOG.forEach(t => {
+                const unlocked = !isGuestMode && t.check(s);
+                const isEquipped = myProfile.equippedTitle === t.name;
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-xl border transition flex items-center justify-between gap-2 ${
+                    isEquipped ? 'bg-neonpink-500/15 border-neonpink-500' :
+                    unlocked ? 'bg-obsidian-950 border-zinc-700 hover:border-zinc-500' :
+                    'bg-obsidian-950/40 border-zinc-800/50 opacity-50'
+                }`;
+                card.innerHTML = `
+                    <div>
+                        <div class="text-xs font-bold ${unlocked ? 'text-white' : 'text-zinc-500'} flex items-center gap-1.5">
+                            <span>${unlocked ? '🏅' : '🔒'} ${t.name}</span>
+                        </div>
+                        <div class="text-[11px] text-zinc-400 mt-0.5">${t.desc}</div>
+                    </div>
+                    ${unlocked ? (
+                        isEquipped
+                        ? `<span class="text-[10px] font-bold text-neonpink-400 px-2 py-1 rounded bg-neonpink-500/10 shrink-0">装備中</span>`
+                        : `<button onclick="equipTitle('${t.name}')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-neonpink-500 text-white text-[11px] font-bold shrink-0 transition">装備</button>`
+                    ) : `<span class="text-[10px] text-zinc-600 shrink-0">${isGuestMode ? 'ログイン限定' : '未解放'}</span>`}
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        window.handleAvatarUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const size = 128;
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const minDim = Math.min(img.width, img.height);
+                    const sx = (img.width - minDim) / 2;
+                    const sy = (img.height - minDim) / 2;
+                    ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+                    pendingAvatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                    document.getElementById('profile-avatar-preview').src = pendingAvatarDataUrl;
+                    showToast('アイコン画像をプレビューに反映しました。「保存」を押して確定してください。');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveProfileChanges = async function() {
+            if (!currentUser || !myProfile) return;
+            const newNick = document.getElementById('profile-nickname-input').value.trim();
+            if (!newNick) {
+                showToast('ニックネームを入力してください', 'error');
+                return;
+            }
+            const updates = {
+                nickname: newNick
+            };
+            if (pendingAvatarDataUrl) {
+                updates.avatarUrl = pendingAvatarDataUrl;
+            }
+
+            if (!isGuestMode) {
+                const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'profiles', currentUser.uid);
+                await updateDoc(profileRef, updates);
+            }
+
+            myProfile = { ...myProfile, ...updates };
+            pendingAvatarDataUrl = null;
+            updateAccountUI();
+
+            const savedBanner = document.getElementById('profile-saved-banner');
+            if (savedBanner) {
+                savedBanner.textContent = isGuestMode
+                    ? '✓ 一時的に反映しました（※ゲストのためブラウザを閉じると消えます）'
+                    : '✓ プロフィールを保存しました！';
+                savedBanner.classList.remove('hidden');
+                setTimeout(() => savedBanner.classList.add('hidden'), 4000);
+            }
+            showToast(isGuestMode ? '一時プロフィールを更新しました（アカウント保存なし）' : 'プロフィールを保存しました！', 'success');
+        };
+
+        window.equipTitle = async function(titleName) {
+            if (!currentUser || !myProfile || isGuestMode) return;
+            const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'profiles', currentUser.uid);
+            await updateDoc(profileRef, { equippedTitle: titleName });
+            myProfile.equippedTitle = titleName;
+            updateAccountUI();
+            renderProfilePage();
+            showToast(`称号「${titleName}」を装備しました！`, 'success');
+        };
+
+        window.copyMyFriendId = function() {
+            if (!myProfile) return;
+            if (isGuestMode) {
+                showToast('ゲストプレイ中はフレンドIDを利用できません。アカウント登録してください。', 'error');
+                return;
+            }
+            const temp = document.createElement('textarea');
+            temp.value = myProfile.uid;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('あなたのフレンドIDをコピーしました！', 'success');
+        };
+
+        window.addFriendById = async function() {
+            if (!currentUser || !myProfile) return;
+            if (isGuestMode) {
+                showToast('ゲストモードではフレンド機能は保存されません。ログインしてご利用ください。', 'error');
+                return;
+            }
+            const targetId = document.getElementById('friend-id-input').value.trim();
+            if (!targetId) {
+                showToast('フレンドIDを入力してください', 'error');
+                return;
+            }
+            if (targetId === currentUser.uid) {
+                showToast('自分自身は登録できません', 'error');
+                return;
+            }
+            const currentFriends = myProfile.friends || [];
+            if (currentFriends.includes(targetId)) {
+                showToast('すでにフレンド登録済みです', 'info');
+                return;
+            }
+            const targetSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'profiles', targetId));
+            if (!targetSnap.exists()) {
+                showToast('指定されたIDのプレイヤーが見つかりません', 'error');
+                return;
+            }
+            const updated = [...currentFriends, targetId];
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'profiles', currentUser.uid), { friends: updated });
+            myProfile.friends = updated;
+            document.getElementById('friend-id-input').value = '';
+            showToast(`${targetSnap.data().nickname} さんをフレンドに追加しました！`, 'success');
+            renderSocialPage();
+        };
+
+        async function renderSocialPage() {
+            const container = document.getElementById('friends-list-container');
+            if (isGuestMode) {
+                container.innerHTML = `<div class="col-span-2 text-center py-8 text-xs text-amber-300">⚠️ ゲストモード中はフレンド登録・保存機能を利用できません。アカウント登録を行うと利用できます。</div>`;
+                return;
+            }
+            const friends = myProfile?.friends || [];
+            if (friends.length === 0) {
+                container.innerHTML = `<div class="col-span-2 text-center py-8 text-xs text-zinc-500">まだフレンドが登録されていません。IDを交換して追加しよう！</div>`;
+                return;
+            }
+            container.innerHTML = `<div class="col-span-2 text-center py-4 text-xs text-zinc-400">フレンド情報を取得中...</div>`;
+            const cardsHtml = [];
+            for (const fId of friends) {
+                const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'profiles', fId));
+                if (snap.exists()) {
+                    const p = snap.data();
+                    const s = p.stats || { wins: 0, games: 0 };
+                    cardsHtml.push(`
+                        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800 flex items-center gap-3">
+                            <img src="${p.avatarUrl}" class="w-11 h-11 rounded-xl object-cover border border-zinc-700">
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[10px] font-bold text-neonpink-400 truncate">${p.equippedTitle || '新米ドーム住民'}</div>
+                                <div class="text-sm font-bold text-white truncate">${escapeHtml(p.nickname)}</div>
+                                <div class="text-[11px] text-zinc-400">${s.wins || 0}勝 / ${s.games || 0}戦</div>
+                            </div>
+                        </div>
+                    `);
+                }
+            }
+            container.innerHTML = cardsHtml.join('');
+        }
+
+        function subscribePublicRooms() {
+            if (!currentUser) return;
+            const roomsCol = collection(db, 'artifacts', appId, 'public', 'data', 'rooms');
+            roomsListUnsubscribe = onSnapshot(roomsCol, (snapshot) => {
+                const listEl = document.getElementById('public-rooms-list');
+                const rooms = [];
+                snapshot.forEach(d => {
+                    const data = d.data();
+                    if (data.type === 'public' && data.status !== 'archived') {
+                        rooms.push({ id: d.id, ...data });
+                    }
+                });
+                rooms.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                document.getElementById('public-room-count').textContent = `${rooms.length} ルーム`;
+
+                if (rooms.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="col-span-2 panel-surface rounded-2xl p-8 text-center border border-zinc-800/80 space-y-2">
+                            <p class="text-sm font-bold text-zinc-300">現在待機中の公開ルームはありません</p>
+                            <p class="text-xs text-zinc-500">「ルームを作成」から新しい部屋を立ててプレイヤーを募集しましょう！</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                listEl.innerHTML = rooms.map(r => {
+                    const count = Object.keys(r.players || {}).length;
+                    const isWaiting = r.status === 'waiting';
+                    const isFull = count >= (r.maxPlayers || 6);
+                    return `
+                        <div class="panel-surface rounded-2xl p-4 border border-zinc-800 hover:border-neonpink-500/50 transition flex flex-col justify-between gap-3">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded ${isWaiting ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">
+                                        ${isWaiting ? '募集中' : '対戦中'}
+                                    </span>
+                                    <span class="text-xs font-bold text-zinc-300">${count} / ${r.maxPlayers || 6} 人</span>
+                                </div>
+                                <h3 class="font-bold text-white text-sm truncate">${escapeHtml(r.name)}</h3>
+                                <p class="text-[11px] text-zinc-400 mt-0.5">ホスト: ${escapeHtml(r.hostName || '不明')}</p>
+                            </div>
+                            <button onclick="joinRoomById('${r.id}')" ${(!isWaiting || isFull) ? 'disabled' : ''} class="w-full py-2 rounded-xl text-xs font-bold transition ${
+                                isWaiting && !isFull
+                                ? 'bg-zinc-800 hover:bg-neonpink-500 text-white'
+                                : 'bg-zinc-900 text-zinc-600 cursor-not-allowed'
+                            }">
+                                ${!isWaiting ? '試合進行中' : isFull ? '満員' : 'このルームに参加'}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }, (err) => console.error('Rooms snapshot error:', err));
+        }
+
+        window.quickPublicMatch = async function() {
+            if (!currentUser) return;
+            const roomsCol = collection(db, 'artifacts', appId, 'public', 'data', 'rooms');
+            const snap = await getDocs(roomsCol);
+            const candidates = [];
+            snap.forEach(d => {
+                const r = d.data();
+                const count = Object.keys(r.players || {}).length;
+                if (r.type === 'public' && r.status === 'waiting' && count < (r.maxPlayers || 6)) {
+                    candidates.push({ id: d.id, ...r });
+                }
+            });
+            if (candidates.length > 0) {
+                const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+                await joinRoomById(chosen.id);
+            } else {
+                const newRoom = {
+                    name: `${myProfile.nickname}の公開ドーム`,
+                    type: 'public',
+                    password: '',
+                    maxPlayers: 6,
+                    hostId: currentUser.uid,
+                    hostName: myProfile.nickname,
+                    status: 'waiting',
+                    day: 1,
+                    pollution: 0,
+                    players: {
+                        [currentUser.uid]: buildPlayerEntry(currentUser.uid, myProfile, false)
+                    },
+                    gmLogs: [{ text: '公開ルームが作成されました。メンバーの参加を待っています。', ts: Date.now() }],
+                    createdAt: Date.now()
+                };
+                const docRef = await addDoc(roomsCol, newRoom);
+                await enterRoom(docRef.id);
+                showToast('新しい公開ルームを作成しました！', 'success');
+            }
+        };
+
+        window.openCreateRoomModal = function() {
+            document.getElementById('create-room-name').value = `${myProfile.nickname}のエコ・ドーム`;
+            setRoomCreateType('public');
+            document.getElementById('create-room-modal').classList.remove('hidden');
+            document.getElementById('create-room-modal').classList.add('flex');
+        };
+
+        window.closeCreateRoomModal = function() {
+            document.getElementById('create-room-modal').classList.add('hidden');
+            document.getElementById('create-room-modal').classList.remove('flex');
+        };
+
+        window.setRoomCreateType = function(type) {
+            createRoomType = type;
+            const btnPub = document.getElementById('btn-type-public');
+            const btnPri = document.getElementById('btn-type-private');
+            const pwBox = document.getElementById('create-room-password-box');
+            if (type === 'public') {
+                btnPub.className = 'py-2.5 px-3 rounded-xl border border-neonpink-500 bg-neonpink-500/15 text-white text-xs font-bold transition';
+                btnPri.className = 'py-2.5 px-3 rounded-xl border border-zinc-800 bg-obsidian-950 text-zinc-400 text-xs font-bold transition';
+                pwBox.classList.add('hidden');
+            } else {
+                btnPri.className = 'py-2.5 px-3 rounded-xl border border-neonpink-500 bg-neonpink-500/15 text-white text-xs font-bold transition';
+                btnPub.className = 'py-2.5 px-3 rounded-xl border border-zinc-800 bg-obsidian-950 text-zinc-400 text-xs font-bold transition';
+                pwBox.classList.remove('hidden');
+            }
+        };
+
+        window.submitCreateRoom = async function() {
+            if (!currentUser) return;
+            const name = document.getElementById('create-room-name').value.trim() || 'エコ・ドーム対戦部屋';
+            const password = document.getElementById('create-room-password').value.trim();
+            const maxPlayers = parseInt(document.getElementById('create-room-max').value, 10);
+
+            if (createRoomType === 'private' && !password) {
+                showToast('非公開ルームにはパスワード（合言葉）を入力してください', 'error');
+                return;
+            }
+
+            const roomsCol = collection(db, 'artifacts', appId, 'public', 'data', 'rooms');
+            const newRoom = {
+                name,
+                type: createRoomType,
+                password: createRoomType === 'private' ? password : '',
+                maxPlayers,
+                hostId: currentUser.uid,
+                hostName: myProfile.nickname,
+                status: 'waiting',
+                day: 1,
+                pollution: 0,
+                players: {
+                    [currentUser.uid]: buildPlayerEntry(currentUser.uid, myProfile, false)
+                },
+                gmLogs: [{ text: `ルーム「${name}」が作成されました。`, ts: Date.now() }],
+                createdAt: Date.now()
+            };
+            const docRef = await addDoc(roomsCol, newRoom);
+            closeCreateRoomModal();
+            await enterRoom(docRef.id);
+        };
+
+        window.joinPrivateRoomByPassword = async function() {
+            if (!currentUser) return;
+            const pw = document.getElementById('private-join-password').value.trim();
+            if (!pw) {
+                showToast('パスワードを入力してください', 'error');
+                return;
+            }
+            const roomsCol = collection(db, 'artifacts', appId, 'public', 'data', 'rooms');
+            const snap = await getDocs(roomsCol);
+            let matchedId = null;
+            snap.forEach(d => {
+                const r = d.data();
+                if (r.type === 'private' && r.password === pw && r.status === 'waiting') {
+                    matchedId = d.id;
+                }
+            });
+            if (!matchedId) {
+                showToast('一致する待機中の非公開ルームが見つかりませんでした', 'error');
+                return;
+            }
+            document.getElementById('private-join-password').value = '';
+            await joinRoomById(matchedId);
+        };
+
+        window.joinRoomById = async function(roomId) {
+            if (!currentUser) return;
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomId);
+            const snap = await getDoc(roomRef);
+            if (!snap.exists()) {
+                showToast('ルームが存在しません', 'error');
+                return;
+            }
+            const r = snap.data();
+            const players = r.players || {};
+            if (!players[currentUser.uid]) {
+                if (r.status !== 'waiting') {
+                    showToast('この試合はすでに開始されています', 'error');
+                    return;
+                }
+                if (Object.keys(players).length >= (r.maxPlayers || 6)) {
+                    showToast('ルームが満員です', 'error');
+                    return;
+                }
+                players[currentUser.uid] = buildPlayerEntry(currentUser.uid, myProfile, false);
+                const logs = [...(r.gmLogs || []), { text: `${myProfile.nickname} がドームに入室しました。`, ts: Date.now() }];
+                await updateDoc(roomRef, { players, gmLogs: logs });
+            }
+            await enterRoom(roomId);
+        };
+
+        function buildPlayerEntry(uid, profile, isBot) {
+            return {
+                uid,
+                nickname: profile.nickname,
+                avatarUrl: profile.avatarUrl,
+                equippedTitle: profile.equippedTitle || '新米ドーム住民',
+                isBot,
+                alive: true,
+                role: null,
+                foresterUsed: false,
+                joinedAt: Date.now()
+            };
+        }
+
+        async function enterRoom(roomId) {
+            currentRoomId = roomId;
+            ['loading', 'auth', 'lobby', 'profile', 'social'].forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
+            document.getElementById('view-room').classList.remove('hidden');
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomId);
+            roomUnsubscribe = onSnapshot(roomRef, (snap) => {
+                if (!snap.exists()) {
+                    showToast('ルームが解散されました', 'info');
+                    cleanupRoomListeners();
+                    switchMainView('lobby');
+                    return;
+                }
+                currentRoomData = { id: snap.id, ...snap.data() };
+                renderRoomState();
+            }, (err) => console.error('Room sync error:', err));
+
+            const chatCol = collection(db, 'artifacts', appId, 'public', 'data', `room_chats_${roomId}`);
+            chatUnsubscribe = onSnapshot(chatCol, (snap) => {
+                const msgs = [];
+                snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
+                msgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+                renderRoomChat(msgs);
+            }, (err) => console.error('Chat sync error:', err));
+        }
+
+        function cleanupRoomListeners() {
+            if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+            if (chatUnsubscribe) { chatUnsubscribe(); chatUnsubscribe = null; }
+            currentRoomId = null;
+            currentRoomData = null;
+        }
+
+        window.leaveCurrentRoom = async function() {
+            if (!currentRoomId || !currentRoomData) return;
+            const ok = await showConfirm('ルーム退出', '現在のルームから退出しますか？（ゲーム中の場合は脱落扱いとなります）');
+            if (!ok) return;
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            const r = currentRoomData;
+            const players = { ...(r.players || {}) };
+            delete players[currentUser.uid];
+
+            const humanKeys = Object.keys(players).filter(k => !players[k].isBot);
+            if (humanKeys.length === 0) {
+                await deleteDoc(roomRef);
+            } else {
+                const updates = {
+                    players,
+                    gmLogs: [...(r.gmLogs || []), { text: `${myProfile.nickname} が退出しました。`, ts: Date.now() }]
+                };
+                if (r.hostId === currentUser.uid) {
+                    updates.hostId = humanKeys[0];
+                    updates.hostName = players[humanKeys[0]].nickname;
+                }
+                await updateDoc(roomRef, updates);
+            }
+            cleanupRoomListeners();
+            switchMainView('lobby');
+        };
+
+        window.sendRoomChatMessage = async function(e) {
+            e.preventDefault();
+            if (!currentRoomId || !currentUser) return;
+            const input = document.getElementById('room-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const me = currentRoomData?.players?.[currentUser.uid];
+            if (currentRoomData?.status !== 'waiting' && currentRoomData?.status !== 'ended' && me && !me.alive) {
+                showToast('脱落したプレイヤーは生存者チャットに発言できません', 'error');
+                return;
+            }
+
+            input.value = '';
+            const chatCol = collection(db, 'artifacts', appId, 'public', 'data', `room_chats_${currentRoomId}`);
+            await addDoc(chatCol, {
+                uid: currentUser.uid,
+                nickname: myProfile.nickname,
+                avatarUrl: myProfile.avatarUrl,
+                title: myProfile.equippedTitle || '新米ドーム住民',
+                text,
+                ts: Date.now()
+            });
+        };
+
+        function renderRoomChat(msgs) {
+            const feed = document.getElementById('room-chat-feed');
+            const wasAtBottom = feed.scrollHeight - feed.scrollTop <= feed.clientHeight + 60;
+            feed.innerHTML = msgs.map(m => {
+                const isMe = m.uid === currentUser?.uid;
+                return `
+                    <div class="flex items-start gap-2.5 ${isMe ? 'flex-row-reverse' : ''}">
+                        <img src="${m.avatarUrl || 'https://placehold.co/48x48/18181b/38bdf8?text=U'}" class="w-7 h-7 rounded-lg object-cover border border-zinc-700 shrink-0 mt-0.5">
+                        <div class="max-w-[78%] ${isMe ? 'items-end' : 'items-start'} flex flex-col">
+                            <div class="flex items-center gap-1.5 mb-0.5">
+                                <span class="text-[10px] font-bold text-zinc-300">${escapeHtml(m.nickname)}</span>
+                                <span class="text-[9px] text-neonpink-400">[${escapeHtml(m.title || '住民')}]</span>
+                            </div>
+                            <div class="px-3 py-2 rounded-2xl text-xs leading-relaxed break-words ${
+                                isMe
+                                ? 'bg-neonpink-500 text-white rounded-tr-sm font-medium'
+                                : 'bg-obsidian-950 border border-zinc-800 text-zinc-200 rounded-tl-sm'
+                            }">
+                                ${escapeHtml(m.text)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if (wasAtBottom) feed.scrollTop = feed.scrollHeight;
+        }
+
+        window.addBotPlayer = async function() {
+            if (!currentRoomData || currentRoomData.hostId !== currentUser.uid) return;
+            const players = { ...(currentRoomData.players || {}) };
+            const count = Object.keys(players).length;
+            if (count >= (currentRoomData.maxPlayers || 6)) {
+                showToast('最大人数に達しています', 'error');
+                return;
+            }
+            const botNames = ['アオイ(AI)', 'レン(AI)', 'ミオ(AI)', 'ハルト(AI)', 'ユナ(AI)', 'ソウタ(AI)', 'リン(AI)', 'カイ(AI)', 'ナナ(AI)'];
+            const usedNames = Object.values(players).map(p => p.nickname);
+            const name = botNames.find(n => !usedNames.includes(n)) || `AI住民_${count + 1}`;
+            const botId = `bot_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+
+            players[botId] = buildPlayerEntry(botId, {
+                nickname: name,
+                avatarUrl: `https://placehold.co/120x120/27272a/38bdf8?text=AI`,
+                equippedTitle: '自律エコAI'
+            }, true);
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            await updateDoc(roomRef, {
+                players,
+                gmLogs: [...(currentRoomData.gmLogs || []), { text: `${name} がドームに参加しました。`, ts: Date.now() }]
+            });
+        };
+
+        window.startGameMatch = async function() {
+            if (!currentRoomData || currentRoomData.hostId !== currentUser.uid) return;
+            const playerIds = Object.keys(currentRoomData.players || {});
+            const n = playerIds.length;
+            if (n < 4 || n > 10) {
+                showToast('ゲーム開始には4人〜10人の参加者が必要です', 'error');
+                return;
+            }
+
+            let deck = [];
+            const specialPool = ['recycler', 'guard', 'forester'];
+            shuffleArray(specialPool);
+
+            if (n === 4) deck = ['citizen', 'citizen', 'investigator', 'terrorist'];
+            else if (n === 5) deck = ['citizen', 'citizen', 'investigator', 'terrorist', 'terrorist'];
+            else if (n === 6) deck = ['citizen', 'citizen', 'investigator', 'terrorist', 'terrorist', 'mutant'];
+            else if (n === 7) deck = ['citizen', 'citizen', 'investigator', specialPool[0], 'terrorist', 'terrorist', 'mutant'];
+            else if (n === 8) deck = ['citizen', 'citizen', 'citizen', 'investigator', specialPool[0], 'terrorist', 'terrorist', 'mutant'];
+            else if (n === 9) deck = ['citizen', 'citizen', 'citizen', 'investigator', specialPool[0], specialPool[1], 'terrorist', 'terrorist', 'mutant'];
+            else if (n === 10) deck = ['citizen', 'citizen', 'citizen', 'investigator', specialPool[0], specialPool[1], 'terrorist', 'terrorist', 'terrorist', 'mutant'];
+
+            shuffleArray(deck);
+
+            const updatedPlayers = {};
+            playerIds.forEach((uid, idx) => {
+                updatedPlayers[uid] = {
+                    ...currentRoomData.players[uid],
+                    alive: true,
+                    role: deck[idx],
+                    foresterUsed: false
+                };
+            });
+
+            const privateReports = {};
+            const investigatorId = playerIds.find(uid => updatedPlayers[uid].role === 'investigator');
+            if (investigatorId) {
+                const others = playerIds.filter(uid => uid !== investigatorId);
+                const targetId = others[Math.floor(Math.random() * others.length)];
+                const isTerror = updatedPlayers[targetId].role === 'terrorist';
+                privateReports[investigatorId] = `【初日調査結果】${updatedPlayers[targetId].nickname} さんを調査した結果、「${isTerror ? '🚨 環境破壊テロリスト' : '🌿 テロリストではない（市民またはミュータント）'}」と判明しました。`;
+            }
+
+            const initLogs = [
+                { text: '【準備フェーズ】エコ・ドームに最初の夜が訪れました。全員に役職が配布されました。', ts: Date.now() },
+                { text: '【朝フェーズ】朝が来ました！1日目・昼のエコ会議を開始します。現在の汚染度ゲージは【0%】です。', ts: Date.now() + 1 }
+            ];
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            await updateDoc(roomRef, {
+                status: 'day',
+                day: 1,
+                pollution: 0,
+                players: updatedPlayers,
+                ecoDeclarations: {},
+                votes: {},
+                runoffCandidates: null,
+                nightActions: {},
+                privateReports,
+                gmLogs: initLogs
+            });
+
+            triggerBotEcoDeclarations(roomRef, updatedPlayers, {});
+        };
+
+        window.renderEcoPresets = function(category) {
+            const list = document.getElementById('eco-preset-list');
+            const items = ECO_PRESETS[category] || [];
+            list.innerHTML = items.map(text => `
+                <button type="button" onclick="selectEcoPreset('${text.replace(/'/g, "\\'")}')" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-obsidian-900 hover:bg-zinc-800 text-[11px] text-zinc-300 transition truncate">
+                    ${escapeHtml(text)}
+                </button>
+            `).join('');
+        };
+
+        window.selectEcoPreset = function(text) {
+            document.getElementById('eco-custom-input').value = text;
+        };
+
+        window.submitEcoDeclaration = async function() {
+            if (!currentRoomData || currentRoomData.status !== 'day') return;
+            const me = currentRoomData.players[currentUser.uid];
+            if (!me || !me.alive) return;
+
+            const decs = { ...(currentRoomData.ecoDeclarations || {}) };
+            if (decs[currentUser.uid]) {
+                showToast('あなたはすでに本日のエコ宣言を完了しています', 'info');
+                return;
+            }
+            const text = document.getElementById('eco-custom-input').value.trim();
+            if (!text) {
+                showToast('エコ行動を入力またはプリセットから選択してください', 'error');
+                return;
+            }
+
+            const existingTexts = Object.values(decs).map(d => d.text.trim());
+            if (existingTexts.includes(text)) {
+                showToast('他のプレイヤーと宣言内容が被っています！別のエコ行動を宣言してください', 'error');
+                return;
+            }
+
+            decs[currentUser.uid] = {
+                uid: currentUser.uid,
+                nickname: me.nickname,
+                text,
+                ts: Date.now()
+            };
+            document.getElementById('eco-custom-input').value = '';
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            await updateDoc(roomRef, { ecoDeclarations: decs });
+            showToast('エコ宣言を行いました！', 'success');
+        };
+
+        async function triggerBotEcoDeclarations(roomRef, players, currentDecs) {
+            const bots = Object.values(players).filter(p => p.isBot && p.alive && !currentDecs[p.uid]);
+            if (bots.length === 0) return;
+
+            const allPresets = [...ECO_PRESETS.clean, ...ECO_PRESETS.rp, ...ECO_PRESETS.bluff];
+            shuffleArray(allPresets);
+            const updatedDecs = { ...currentDecs };
+            const usedTexts = new Set(Object.values(updatedDecs).map(d => d.text));
+
+            bots.forEach((b, idx) => {
+                const chosen = allPresets.find(t => !usedTexts.has(t)) || `エコ活動その${idx + 1}を実践しました！`;
+                usedTexts.add(chosen);
+                updatedDecs[b.uid] = {
+                    uid: b.uid,
+                    nickname: b.nickname,
+                    text: chosen,
+                    ts: Date.now() + idx * 100
+                };
+            });
+
+            setTimeout(async () => {
+                try {
+                    await updateDoc(roomRef, { ecoDeclarations: updatedDecs });
+                } catch (e) {}
+            }, 1500);
+        }
+
+        window.useForesterAbility = async function() {
+            if (!currentRoomData || currentRoomData.status !== 'day') return;
+            const me = currentRoomData.players[currentUser.uid];
+            if (!me || !me.alive || me.role !== 'forester' || me.foresterUsed) return;
+
+            const ok = await showConfirm('植林ボランティア能力発動', 'ゲーム中1回の植林宣言を行い、現在の汚染度を -20% 下げますか？（全員に公開されます）');
+            if (!ok) return;
+
+            const newPollution = Math.max(0, (currentRoomData.pollution || 0) - 20);
+            const updatedPlayers = {
+                ...currentRoomData.players,
+                [currentUser.uid]: { ...me, foresterUsed: true }
+            };
+            const logs = [
+                ...(currentRoomData.gmLogs || []),
+                { text: `🌲 【植林宣言】${me.nickname} が植林ボランティアの能力を発動！植林活動により汚染度が -20% 下がり、現在【${newPollution}%】になりました！`, ts: Date.now() }
+            ];
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            await updateDoc(roomRef, {
+                pollution: newPollution,
+                players: updatedPlayers,
+                gmLogs: logs
+            });
+            showToast('植林宣言を発動しました！汚染度 -20%', 'success');
+        };
+
+        window.advanceToVotePhase = async function() {
+            if (!currentRoomData || currentRoomData.hostId !== currentUser.uid) return;
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            const logs = [
+                ...(currentRoomData.gmLogs || []),
+                { text: '【夕方フェーズ】議論終了です。これよりドームから追放する1人を投票で決めます。', ts: Date.now() }
+            ];
+            await updateDoc(roomRef, {
+                status: 'vote',
+                votes: {},
+                runoffCandidates: null,
+                gmLogs: logs
+            });
+            processBotVotes(roomRef, currentRoomData.players, null);
+        };
+
+        window.castVote = async function(targetUid) {
+            if (!currentRoomData || currentRoomData.status !== 'vote') return;
+            const me = currentRoomData.players[currentUser.uid];
+            if (!me || !me.alive) return;
+
+            const votes = { ...(currentRoomData.votes || {}), [currentUser.uid]: targetUid };
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            await updateDoc(roomRef, { votes });
+            showToast('投票を完了しました', 'success');
+
+            if (currentRoomData.hostId === currentUser.uid) {
+                checkAndResolveVotes({ ...currentRoomData, votes });
+            }
+        };
+
+        async function processBotVotes(roomRef, players, runoffCandidates) {
+            const alivePlayers = Object.values(players).filter(p => p.alive);
+            const bots = alivePlayers.filter(p => p.isBot);
+            if (bots.length === 0) return;
+
+            setTimeout(async () => {
+                const snap = await getDoc(roomRef);
+                if (!snap.exists()) return;
+                const data = snap.data();
+                if (data.status !== 'vote') return;
+
+                const votes = { ...(data.votes || {}) };
+                bots.forEach(b => {
+                    if (!votes[b.uid]) {
+                        const pool = (runoffCandidates && runoffCandidates.length > 0)
+                            ? runoffCandidates.filter(id => id !== b.uid)
+                            : alivePlayers.map(p => p.uid).filter(id => id !== b.uid);
+                        if (pool.length > 0) {
+                            votes[b.uid] = pool[Math.floor(Math.random() * pool.length)];
+                        }
+                    }
+                });
+                await updateDoc(roomRef, { votes });
+                if (data.hostId === currentUser.uid) {
+                    checkAndResolveVotes({ ...data, votes });
+                }
+            }, 1200);
+        }
+
+        async function checkAndResolveVotes(roomState) {
+            const alivePlayers = Object.values(roomState.players).filter(p => p.alive);
+            const votes = roomState.votes || {};
+            if (Object.keys(votes).length < alivePlayers.length) return;
+
+            const tally = {};
+            Object.values(votes).forEach(targetId => {
+                tally[targetId] = (tally[targetId] || 0) + 1;
+            });
+            let maxVotes = 0;
+            Object.values(tally).forEach(c => { if (c > maxVotes) maxVotes = c; });
+            const topIds = Object.keys(tally).filter(id => tally[id] === maxVotes);
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            const logs = [...(roomState.gmLogs || [])];
+
+            if (topIds.length > 1) {
+                if (!roomState.runoffCandidates) {
+                    const names = topIds.map(id => roomState.players[id]?.nickname).join('、');
+                    logs.push({ text: `投票が同票（${names}）となったため、決選投票を行います！`, ts: Date.now() });
+                    await updateDoc(roomRef, {
+                        votes: {},
+                        runoffCandidates: topIds,
+                        gmLogs: logs
+                    });
+                    processBotVotes(roomRef, roomState.players, topIds);
+                    return;
+                } else {
+                    logs.push({ text: '決選投票でも同票となったため、本日の追放はなしとなりました。', ts: Date.now() });
+                    await proceedAfterVote(roomRef, roomState, null, logs);
+                    return;
+                }
+            }
+
+            const exiledId = topIds[0];
+            await proceedAfterVote(roomRef, roomState, exiledId, logs);
+        }
+
+        async function proceedAfterVote(roomRef, roomState, exiledId, logs) {
+            const updatedPlayers = { ...roomState.players };
+            let pollution = roomState.pollution || 0;
+
+            if (exiledId) {
+                const target = updatedPlayers[exiledId];
+                updatedPlayers[exiledId] = { ...target, alive: false };
+                pollution += 15;
+                logs.push({
+                    text: `投票の結果、【${target.nickname}】の追放が決定しました。追放の影響により、汚染度が +15% 上昇します（現在 ${pollution}%）。`,
+                    ts: Date.now()
+                });
+
+                if (target.role === 'mutant') {
+                    pollution += 30;
+                    logs.push({
+                        text: `🦊 なんと、追放された【${target.nickname}】はミュータントでした！ミュータントは単独勝ち抜け勝利となります！さらに変異体の置き土産により、汚染度が追加で +30% 上昇します（計 ${pollution}%）！`,
+                        ts: Date.now() + 1
+                    });
+                    await finalizeGameResult(roomRef, roomState, updatedPlayers, pollution, 'mutant', `ミュータント（${target.nickname}）が昼の投票で追放され、単独勝ち抜け勝利を達成！`, logs, exiledId);
+                    return;
+                }
+            }
+
+            const winCheck = evaluateWinCondition(updatedPlayers, pollution);
+            if (winCheck) {
+                await finalizeGameResult(roomRef, roomState, updatedPlayers, pollution, winCheck.winner, winCheck.reason, logs, null);
+                return;
+            }
+
+            logs.push({
+                text: `【夜フェーズ】エコ・ドームに${roomState.day}日目の夜が来ました。各役職は隠密アクションを選択してください。`,
+                ts: Date.now() + 2
+            });
+
+            const privateReports = {};
+            Object.values(updatedPlayers).forEach(p => {
+                if (p.alive && p.role === 'recycler') {
+                    if (exiledId) {
+                        const wasTerror = updatedPlayers[exiledId].role === 'terrorist';
+                        privateReports[p.uid] = `【リサイクル調査（霊媒）結果】昼に追放された ${updatedPlayers[exiledId].nickname} さんは「${wasTerror ? '🚨 環境破壊テロリスト' : '🌿 テロリストではない'}」でした。`;
+                    } else {
+                        privateReports[p.uid] = `【リサイクル調査（霊媒）結果】本日は誰も追放されませんでした。`;
+                    }
+                }
+            });
+
+            await updateDoc(roomRef, {
+                status: 'night',
+                pollution,
+                players: updatedPlayers,
+                lastExiledId: exiledId || null,
+                nightActions: {},
+                privateReports,
+                gmLogs: logs
+            });
+
+            processBotNightActions(roomRef, updatedPlayers);
+        }
+
+        window.submitNightAction = async function(actionType, targetUid = null) {
+            if (!currentRoomData || currentRoomData.status !== 'night') return;
+            const me = currentRoomData.players[currentUser.uid];
+            if (!me || !me.alive) return;
+
+            const nightActions = {
+                ...(currentRoomData.nightActions || {}),
+                [currentUser.uid]: { type: actionType, target: targetUid }
+            };
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            await updateDoc(roomRef, { nightActions });
+            showToast('夜の行動を確定しました', 'success');
+
+            if (currentRoomData.hostId === currentUser.uid) {
+                checkAndResolveNight({ ...currentRoomData, nightActions });
+            }
+        };
+
+        async function processBotNightActions(roomRef, players) {
+            const alivePlayers = Object.values(players).filter(p => p.alive);
+            const bots = alivePlayers.filter(p => p.isBot);
+
+            setTimeout(async () => {
+                const snap = await getDoc(roomRef);
+                if (!snap.exists()) return;
+                const data = snap.data();
+                if (data.status !== 'night') return;
+
+                const nightActions = { ...(data.nightActions || {}) };
+                bots.forEach(b => {
+                    if (!nightActions[b.uid]) {
+                        const others = alivePlayers.filter(p => p.uid !== b.uid);
+                        const randomTarget = others[Math.floor(Math.random() * others.length)]?.uid || null;
+                        if (b.role === 'investigator') {
+                            nightActions[b.uid] = { type: 'investigate', target: randomTarget };
+                        } else if (b.role === 'guard') {
+                            nightActions[b.uid] = { type: 'guard', target: randomTarget };
+                        } else if (b.role === 'terrorist') {
+                            if ((data.pollution || 0) >= 70) {
+                                nightActions[b.uid] = { type: 'dump', target: null };
+                            } else {
+                                const nonTerror = alivePlayers.filter(p => p.role !== 'terrorist');
+                                const victim = nonTerror[Math.floor(Math.random() * nonTerror.length)]?.uid || randomTarget;
+                                nightActions[b.uid] = { type: 'attack', target: victim };
+                            }
+                        } else {
+                            nightActions[b.uid] = { type: 'sleep', target: null };
+                        }
+                    }
+                });
+                await updateDoc(roomRef, { nightActions });
+                if (data.hostId === currentUser.uid) {
+                    checkAndResolveNight({ ...data, nightActions });
+                }
+            }, 1300);
+        }
+
+        async function checkAndResolveNight(roomState) {
+            const alivePlayers = Object.values(roomState.players).filter(p => p.alive);
+            const actions = roomState.nightActions || {};
+            if (Object.keys(actions).length < alivePlayers.length) return;
+
+            const updatedPlayers = { ...roomState.players };
+            let pollution = roomState.pollution || 0;
+            const logs = [...(roomState.gmLogs || [])];
+            const nextReports = {};
+
+            const decCount = Object.keys(roomState.ecoDeclarations || {}).length;
+            const prevAliveCount = alivePlayers.length + (roomState.lastExiledId ? 1 : 0);
+            let ecoBonusMsg = '';
+            if (decCount >= prevAliveCount && prevAliveCount > 0) {
+                pollution = Math.max(0, pollution - 10);
+                ecoBonusMsg = '🌱 昨日のエコ宣言が全員重複なしで成功したため、汚染度が -10% 減少しました！';
+            }
+
+            alivePlayers.forEach(p => {
+                if (p.role === 'investigator' && actions[p.uid]?.target) {
+                    const targetId = actions[p.uid].target;
+                    const targetPlayer = updatedPlayers[targetId];
+                    if (pollution >= 80 && Math.random() < 0.5) {
+                        nextReports[p.uid] = `⚠️ 【スモッグ警報による調査失敗】視界不良のため、${targetPlayer.nickname} さんの調査結果は「不明」となりました。`;
+                    } else {
+                        const isTerror = targetPlayer.role === 'terrorist';
+                        nextReports[p.uid] = `🔍 【環境調査結果】${targetPlayer.nickname} さんを調査した結果、「${isTerror ? '🚨 環境破壊テロリスト' : '🌿 テロリストではない（市民またはミュータント）'}」と判明しました。`;
+                    }
+                }
+            });
+
+            const guardedIds = new Set();
+            alivePlayers.forEach(p => {
+                if (p.role === 'guard' && actions[p.uid]?.target) {
+                    guardedIds.add(actions[p.uid].target);
+                }
+            });
+
+            const terrorists = alivePlayers.filter(p => p.role === 'terrorist');
+            let isDumping = false;
+            let attackTargetId = null;
+
+            terrorists.forEach(t => {
+                const act = actions[t.uid];
+                if (act?.type === 'dump') isDumping = true;
+                if (act?.type === 'attack' && act.target) attackTargetId = act.target;
+            });
+
+            const nextDay = (roomState.day || 1) + 1;
+            logs.push({ text: `【朝フェーズ】朝が来ました。${nextDay}日目・昼のエコ会議を始めます。`, ts: Date.now() });
+            if (ecoBonusMsg) logs.push({ text: ecoBonusMsg, ts: Date.now() + 1 });
+
+            if (isDumping) {
+                pollution += 30;
+                logs.push({
+                    text: `🏭 昨晩は誰も脱落しませんでしたが、大規模な【不法投棄】が行われ、汚染度が +30% 上昇しました！`,
+                    ts: Date.now() + 2
+                });
+            } else if (attackTargetId && updatedPlayers[attackTargetId]?.alive) {
+                if (guardedIds.has(attackTargetId)) {
+                    logs.push({
+                        text: `🛡️ 昨晩、テロリストの襲撃がありましたが、グリーン・ガードの護衛により誰も脱落しませんでした！`,
+                        ts: Date.now() + 2
+                    });
+                } else {
+                    updatedPlayers[attackTargetId] = { ...updatedPlayers[attackTargetId], alive: false };
+                    logs.push({
+                        text: `💀 昨晩、テロリストの汚染攻撃により【${updatedPlayers[attackTargetId].nickname}】が体調不良で脱落しました。`,
+                        ts: Date.now() + 2
+                    });
+                }
+            } else {
+                logs.push({ text: `昨晩は誰も脱落しませんでした。`, ts: Date.now() + 2 });
+            }
+
+            logs.push({ text: `現在の都市の汚染度ゲージは【${pollution}%】です。`, ts: Date.now() + 3 });
+
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+
+            const winCheck = evaluateWinCondition(updatedPlayers, pollution);
+            if (winCheck) {
+                await finalizeGameResult(roomRef, roomState, updatedPlayers, pollution, winCheck.winner, winCheck.reason, logs, null);
+                return;
+            }
+
+            await updateDoc(roomRef, {
+                status: 'day',
+                day: nextDay,
+                pollution,
+                players: updatedPlayers,
+                ecoDeclarations: {},
+                votes: {},
+                runoffCandidates: null,
+                nightActions: {},
+                privateReports: nextReports,
+                gmLogs: logs
+            });
+
+            triggerBotEcoDeclarations(roomRef, updatedPlayers, {});
+        }
+
+        function evaluateWinCondition(players, pollution) {
+            if (pollution >= 100) {
+                return {
+                    winner: 'terrorist',
+                    reason: `都市の汚染度ゲージが【${pollution}%】に達し、エコ・ドームが環境崩壊しました！テロリスト陣営の勝利です！`
+                };
+            }
+            const alive = Object.values(players).filter(p => p.alive);
+            const aliveTerrorists = alive.filter(p => p.role === 'terrorist').length;
+            const aliveCitizens = alive.filter(p => p.role !== 'terrorist' && p.role !== 'mutant').length;
+
+            if (aliveTerrorists === 0) {
+                return {
+                    winner: 'citizen',
+                    reason: '環境破壊テロリストを全員追放しました！エコ市民陣営の勝利です！'
+                };
+            }
+            if (aliveCitizens <= aliveTerrorists) {
+                return {
+                    winner: 'terrorist',
+                    reason: `生存市民数（${aliveCitizens}名）がテロリスト数（${aliveTerrorists}名）以下になりました！テロリスト陣営の勝利です！`
+                };
+            }
+            return null;
+        }
+
+        async function finalizeGameResult(roomRef, roomState, players, pollution, winnerTeam, reasonText, logs, soloWinnerId = null) {
+            logs.push({ text: `🏆 【試合終了】${reasonText}`, ts: Date.now() + 10 });
+            await updateDoc(roomRef, {
+                status: 'ended',
+                pollution,
+                players,
+                winnerTeam,
+                winReason: reasonText,
+                soloWinnerId,
+                gmLogs: logs
+            });
+        }
+
+        let recordedMatchKeys = new Set();
+        async function recordMyMatchResultIfNeeded(roomState) {
+            if (!currentUser || !myProfile || roomState.status !== 'ended') return;
+            const matchKey = `${roomState.id}_${roomState.day}_${roomState.winReason}`;
+            if (recordedMatchKeys.has(matchKey)) return;
+            recordedMatchKeys.add(matchKey);
+
+            if (isGuestMode) {
+                showToast('ゲストモードのため、この試合の戦績・称号は記録されませんでした', 'info');
+                return;
+            }
+
+            const me = roomState.players?.[currentUser.uid];
+            if (!me) return;
+
+            const myRoleMeta = ROLES_META[me.role];
+            const isWin = (roomState.winnerTeam === 'mutant' && roomState.soloWinnerId === currentUser.uid) ||
+                          (roomState.winnerTeam !== 'mutant' && myRoleMeta?.team === roomState.winnerTeam);
+
+            const s = { ...(myProfile.stats || { games: 0, wins: 0, citizenWins: 0, terroristWins: 0, mutantWins: 0, roleWins: {} }) };
+            s.games = (s.games || 0) + 1;
+            if (isWin) {
+                s.wins = (s.wins || 0) + 1;
+                if (myRoleMeta.team === 'citizen') s.citizenWins = (s.citizenWins || 0) + 1;
+                if (myRoleMeta.team === 'terrorist') s.terroristWins = (s.terroristWins || 0) + 1;
+                if (myRoleMeta.team === 'mutant') s.mutantWins = (s.mutantWins || 0) + 1;
+                s.roleWins = { ...(s.roleWins || {}), [me.role]: ((s.roleWins?.[me.role] || 0) + 1) };
+            }
+
+            const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'profiles', currentUser.uid);
+            await updateDoc(profileRef, { stats: s });
+            myProfile.stats = s;
+            updateAccountUI();
+            if (isWin) {
+                showToast('勝利おめでとうございます！戦績と称号の解放状況が更新されました！', 'success');
+            } else {
+                showToast('戦績が記録されました。', 'info');
+            }
+        }
+
+        window.resetRoomToLobby = async function() {
+            if (!currentRoomData || currentRoomData.hostId !== currentUser.uid) return;
+            const updatedPlayers = {};
+            Object.entries(currentRoomData.players || {}).forEach(([uid, p]) => {
+                updatedPlayers[uid] = { ...p, alive: true, role: null, foresterUsed: false };
+            });
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
+            await updateDoc(roomRef, {
+                status: 'waiting',
+                day: 1,
+                pollution: 0,
+                players: updatedPlayers,
+                ecoDeclarations: {},
+                votes: {},
+                runoffCandidates: null,
+                nightActions: {},
+                privateReports: {},
+                winnerTeam: null,
+                winReason: null,
+                soloWinnerId: null,
+                gmLogs: [{ text: '待機室に戻りました。次の試合の準備ができます。', ts: Date.now() }]
+            });
+        };
+
+        function renderRoomState() {
+            const r = currentRoomData;
+            if (!r) return;
+
+            const isHost = r.hostId === currentUser?.uid;
+            const me = r.players?.[currentUser?.uid];
+            const playersArr = Object.values(r.players || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+
+            const badge = document.getElementById('room-badge-type');
+            if (r.type === 'private') {
+                badge.textContent = `PRIVATE (PW: ${r.password})`;
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700';
+            } else {
+                badge.textContent = 'PUBLIC';
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-neonpink-500/20 text-neonpink-400 border border-neonpink-500/30';
+            }
+            document.getElementById('room-title-display').textContent = r.name;
+            document.getElementById('room-sub-info').textContent = `ホスト: ${r.hostName} / 最大 ${r.maxPlayers}人`;
+            document.getElementById('room-player-count').textContent = `${playersArr.length} / ${r.maxPlayers}`;
+
+            const pol = Math.min(100, Math.max(0, r.pollution || 0));
+            const polValEl = document.getElementById('pollution-value-text');
+            const polBarEl = document.getElementById('pollution-bar-fill');
+            const smogBadge = document.getElementById('smog-warning-badge');
+            const gaugeBox = document.getElementById('pollution-gauge-container');
+
+            polValEl.textContent = `${pol}%`;
+            polBarEl.style.width = `${pol}%`;
+            if (pol >= 80) {
+                polValEl.className = 'font-black text-sm text-neonpink-500';
+                smogBadge.classList.remove('hidden');
+                gaugeBox.classList.add('animate-smog');
+            } else if (pol >= 50) {
+                polValEl.className = 'font-black text-sm text-amber-400';
+                smogBadge.classList.add('hidden');
+                gaugeBox.classList.remove('animate-smog');
+            } else {
+                polValEl.className = 'font-black text-sm text-emerald-400';
+                smogBadge.classList.add('hidden');
+                gaugeBox.classList.remove('animate-smog');
+            }
+
+            const roleBanner = document.getElementById('my-role-banner');
+            if (r.status !== 'waiting' && me && me.role && ROLES_META[me.role]) {
+                const rm = ROLES_META[me.role];
+                roleBanner.classList.remove('hidden');
+                document.getElementById('my-role-name').textContent = rm.name;
+                const teamSpan = document.getElementById('my-role-team');
+                teamSpan.textContent = rm.teamLabel;
+                teamSpan.className = `text-[11px] font-bold px-2 py-0.5 rounded-md ${rm.badgeClass}`;
+                document.getElementById('my-role-desc').textContent = rm.desc;
+
+                const mateBox = document.getElementById('my-teammates-info');
+                if (me.role === 'terrorist') {
+                    const mates = playersArr.filter(p => p.role === 'terrorist' && p.uid !== me.uid);
+                    if (mates.length > 0) {
+                        mateBox.classList.remove('hidden');
+                        mateBox.textContent = `🏭 テロリスト仲間: ${mates.map(m => m.nickname).join('、')}`;
+                    } else {
+                        mateBox.classList.add('hidden');
+                    }
+                } else {
+                    mateBox.classList.add('hidden');
+                }
+            } else {
+                roleBanner.classList.add('hidden');
+            }
+
+            ['waiting', 'day', 'vote', 'night', 'ended'].forEach(st => {
+                document.getElementById(`phase-${st}-ui`).classList.add('hidden');
+            });
+            document.getElementById(`phase-${r.status}-ui`).classList.remove('hidden');
+
+            if (r.status === 'waiting') {
+                document.getElementById('host-controls').classList.toggle('hidden', !isHost);
+            }
+
+            if (r.status === 'day') {
+                document.getElementById('day-header-title').textContent = `${r.day}日目・昼のエコ会議`;
+                const aliveCount = playersArr.filter(p => p.alive).length;
+                const decs = Object.values(r.ecoDeclarations || {});
+                document.getElementById('eco-progress-text').textContent = `${decs.length} / ${aliveCount} 人完了`;
+
+                const foresterBox = document.getElementById('forester-skill-box');
+                if (me && me.alive && me.role === 'forester' && !me.foresterUsed) {
+                    foresterBox.classList.remove('hidden');
+                } else {
+                    foresterBox.classList.add('hidden');
+                }
+
+                const decBox = document.getElementById('eco-declaration-box');
+                if (me && me.alive && !r.ecoDeclarations?.[me.uid]) {
+                    decBox.classList.remove('hidden');
+                    if (!document.getElementById('eco-preset-list').innerHTML) renderEcoPresets('clean');
+                } else {
+                    decBox.classList.add('hidden');
+                }
+
+                const logBox = document.getElementById('eco-declarations-log');
+                logBox.innerHTML = decs.length === 0
+                    ? `<div class="text-xs text-zinc-500 py-2">まだエコ宣言はありません。最初の宣言をしよう！</div>`
+                    : decs.map(d => `
+                        <div class="px-3 py-2 rounded-xl bg-obsidian-950 border border-zinc-800/80 text-xs flex items-start gap-2">
+                            <span class="font-bold text-emerald-400 shrink-0">${escapeHtml(d.nickname)}:</span>
+                            <span class="text-zinc-200">「${escapeHtml(d.text)}」</span>
+                        </div>
+                    `).join('');
+
+                document.getElementById('day-host-next').classList.toggle('hidden', !isHost);
+            }
+
+            if (r.status === 'vote') {
+                const isRunoff = r.runoffCandidates && r.runoffCandidates.length > 0;
+                document.getElementById('vote-header-title').textContent = isRunoff
+                    ? '【決選投票】同票となった候補者から1名を追放'
+                    : `${r.day}日目・夕方（追放投票）`;
+
+                const alivePlayers = playersArr.filter(p => p.alive);
+                const myVote = r.votes?.[currentUser?.uid];
+                const candList = document.getElementById('vote-candidates-list');
+
+                const targets = isRunoff
+                    ? alivePlayers.filter(p => r.runoffCandidates.includes(p.uid))
+                    : alivePlayers;
+
+                candList.innerHTML = targets.map(t => {
+                    const isSelf = t.uid === currentUser?.uid;
+                    const isSelected = myVote === t.uid;
+                    const canVote = me && me.alive && !myVote && !isSelf;
+                    return `
+                        <button onclick="castVote('${t.uid}')" ${!canVote ? 'disabled' : ''} class="p-3 rounded-xl border text-left flex items-center justify-between transition ${
+                            isSelected ? 'bg-neonpink-500/20 border-neonpink-500 text-white' :
+                            canVote ? 'bg-obsidian-950 border-zinc-800 hover:border-neonpink-500 text-white' :
+                            'bg-obsidian-950/50 border-zinc-800/60 text-zinc-500 cursor-not-allowed'
+                        }">
+                            <div class="flex items-center gap-2.5">
+                                <img src="${t.avatarUrl}" class="w-8 h-8 rounded-lg object-cover">
+                                <span class="text-xs font-bold">${escapeHtml(t.nickname)}</span>
+                            </div>
+                            <span class="text-[11px] font-bold ${isSelected ? 'text-neonpink-400' : 'text-zinc-400'}">
+                                ${isSelected ? '投票済み' : isSelf ? '自分' : canVote ? '投票する' : ''}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+
+                const votedCount = Object.keys(r.votes || {}).length;
+                document.getElementById('vote-status-text').textContent = `投票状況: ${votedCount} / ${alivePlayers.length} 人完了`;
+            }
+
+            if (r.status === 'night') {
+                document.getElementById('night-header-title').textContent = `${r.day}日目・夜の隠密行動`;
+                const reportBox = document.getElementById('night-private-report');
+                const myReport = r.privateReports?.[currentUser?.uid];
+                if (myReport) {
+                    reportBox.classList.remove('hidden');
+                    reportBox.textContent = myReport;
+                } else {
+                    reportBox.classList.add('hidden');
+                }
+
+                const controls = document.getElementById('night-action-controls');
+                const alivePlayers = playersArr.filter(p => p.alive);
+                const myAct = r.nightActions?.[currentUser?.uid];
+
+                if (!me || !me.alive) {
+                    controls.innerHTML = `<div class="text-xs text-zinc-400 text-center py-3">あなたは脱落しているため、夜が明けるのを見守っています...</div>`;
+                } else if (myAct) {
+                    controls.innerHTML = `<div class="p-3 rounded-xl bg-obsidian-950 border border-emerald-500/30 text-xs text-emerald-300 text-center font-bold">✓ 夜の行動を完了しました。他のプレイヤーの行動完了を待っています...</div>`;
+                } else {
+                    const others = alivePlayers.filter(p => p.uid !== me.uid);
+                    if (me.role === 'investigator') {
+                        controls.innerHTML = `
+                            <div class="text-xs font-bold text-emerald-400 mb-2">🔍 調査する対象を1人選んでください：</div>
+                            <div class="grid grid-cols-2 gap-2">
+                                ${others.map(t => `<button onclick="submitNightAction('investigate', '${t.uid}')" class="p-2.5 rounded-xl bg-obsidian-950 hover:bg-emerald-500/20 border border-zinc-800 hover:border-emerald-500 text-xs font-bold text-white transition">${escapeHtml(t.nickname)} を調査</button>`).join('')}
+                            </div>
+                        `;
+                    } else if (me.role === 'guard') {
+                        controls.innerHTML = `
+                            <div class="text-xs font-bold text-sky-400 mb-2">🛡️ 今夜テロリストの襲撃から守る対象を1人選んでください：</div>
+                            <div class="grid grid-cols-2 gap-2">
+                                ${others.map(t => `<button onclick="submitNightAction('guard', '${t.uid}')" class="p-2.5 rounded-xl bg-obsidian-950 hover:bg-sky-500/20 border border-zinc-800 hover:border-sky-500 text-xs font-bold text-white transition">${escapeHtml(t.nickname)} を護衛</button>`).join('')}
+                            </div>
+                        `;
+                    } else if (me.role === 'terrorist') {
+                        const nonTerror = alivePlayers.filter(p => p.role !== 'terrorist');
+                        controls.innerHTML = `
+                            <div class="text-xs font-bold text-neonpink-400 mb-2">🏭 今夜の工作を選択（1人を襲撃するか、不法投棄で汚染度+30%）：</div>
+                            <div class="space-y-2">
+                                <button onclick="submitNightAction('dump', null)" class="w-full p-3 rounded-xl bg-neonpink-500/20 hover:bg-neonpink-500/30 border border-neonpink-500 text-xs font-black text-neonpink-300 transition">
+                                    ☣️ 襲撃をスキップして「不法投棄（汚染度 +30%）」を実行
+                                </button>
+                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                    ${nonTerror.map(t => `<button onclick="submitNightAction('attack', '${t.uid}')" class="p-2.5 rounded-xl bg-obsidian-950 hover:bg-rose-500/20 border border-zinc-800 hover:border-rose-500 text-xs font-bold text-white transition">💀 ${escapeHtml(t.nickname)} を襲撃</button>`).join('')}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        controls.innerHTML = `
+                            <div class="text-xs text-zinc-300 mb-2">あなたの役職は夜に特別な行動はありません。朝まで待機します。</div>
+                            <button onclick="submitNightAction('sleep', null)" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold transition">
+                                朝を待つ（行動完了）
+                            </button>
+                        `;
+                    }
+                }
+
+                const doneCount = Object.keys(r.nightActions || {}).length;
+                document.getElementById('night-status-text').textContent = `夜アクション進行: ${doneCount} / ${alivePlayers.length} 人完了`;
+            }
+
+            if (r.status === 'ended') {
+                document.getElementById('result-winner-banner').textContent =
+                    r.winnerTeam === 'citizen' ? '🌿 エコ市民陣営の勝利！' :
+                    r.winnerTeam === 'terrorist' ? '🏭 環境破壊テロリスト陣営の勝利！' :
+                    '🦊 ミュータント単独勝ち抜け勝利！';
+                document.getElementById('result-reason-text').textContent = r.winReason || '';
+
+                const reveal = document.getElementById('result-roles-reveal');
+                reveal.innerHTML = playersArr.map(p => {
+                    const rm = ROLES_META[p.role] || { name: '不明', badgeClass: 'bg-zinc-800 text-zinc-300' };
+                    return `
+                        <div class="p-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <img src="${p.avatarUrl}" class="w-7 h-7 rounded-lg object-cover">
+                                <span class="text-xs font-bold text-white truncate">${escapeHtml(p.nickname)}</span>
+                            </div>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded ${rm.badgeClass} shrink-0">${rm.name}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('ended-host-controls').classList.toggle('hidden', !isHost);
+                recordMyMatchResultIfNeeded(r);
+            }
+
+            const pGrid = document.getElementById('room-players-grid');
+            pGrid.innerHTML = playersArr.map(p => {
+                const isDeclared = r.status === 'day' && r.ecoDeclarations?.[p.uid];
+                return `
+                    <div class="p-3 rounded-xl border transition relative ${
+                        !p.alive ? 'bg-obsidian-950/40 border-zinc-900 opacity-50 grayscale' :
+                        'bg-obsidian-950 border-zinc-800'
+                    }">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${p.avatarUrl}" class="w-10 h-10 rounded-xl object-cover border border-zinc-700 shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[9px] font-bold text-neonpink-400 truncate">${escapeHtml(p.equippedTitle || '住民')}</div>
+                                <div class="text-xs font-bold text-white truncate">${escapeHtml(p.nickname)}</div>
+                                <div class="flex items-center gap-1 mt-0.5">
+                                    <span class="text-[10px] font-bold ${p.alive ? 'text-emerald-400' : 'text-rose-500'}">
+                                        ${p.alive ? '● 生存' : '✕ 脱落'}
+                                    </span>
+                                    ${isDeclared ? `<span class="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">エコ済</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const gmFeed = document.getElementById('gm-log-feed');
+            gmFeed.innerHTML = (r.gmLogs || []).map(l => `
+                <div class="p-2.5 rounded-xl bg-obsidian-950/90 border border-zinc-800/80 text-zinc-200 leading-relaxed">
+                    ${escapeHtml(l.text)}
+                </div>
+            `).join('');
+            gmFeed.scrollTop = gmFeed.scrollHeight;
+        }
+
+        window.switchMainView = function(viewName) {
+            if (currentRoomId && viewName !== 'room') {
+                cleanupRoomListeners();
+            }
+            ['loading', 'auth', 'lobby', 'room', 'profile', 'social'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+
+            if (viewName === 'profile') renderProfilePage();
+            if (viewName === 'social') renderSocialPage();
+        };
+
+        window.toggleRulesModal = function(show) {
+            const modal = document.getElementById('rules-modal');
+            if (!modal) return;
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const borderClass = type === 'success' ? 'border-sky-400/70 text-sky-200' :
+                                type === 'error' ? 'border-rose-500/70 text-rose-200' :
+                                'border-zinc-700 text-zinc-200';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl bg-obsidian-900/95 backdrop-blur-md border ${borderClass} shadow-xl text-xs font-bold transition-all duration-300 transform translate-y-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        };
+
+        window.showConfirm = function(title, message) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('confirm-modal');
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-message').textContent = message;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                const okBtn = document.getElementById('confirm-ok-btn');
+                const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+                const cleanup = (result) => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    resolve(result);
+                };
+
+                okBtn.onclick = () => cleanup(true);
+                cancelBtn.onclick = () => cleanup(false);
+            });
+        };
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
