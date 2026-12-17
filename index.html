@@ -246,8 +246,7 @@
                         <span class="text-neonpink-500">02.</span> 汚染度ゲージ変動ルール（初期0% / 100%崩壊）
                     </h3>
                     <ul class="space-y-1.5 list-disc list-inside text-zinc-300">
-                        <li><strong>昼の追放投票</strong>：誰かが追放されると <span class="text-rose-400 font-bold">+15%</span>（ミュータント追放時はさらに+30%で計+45%）</li>
-                        <li><strong>昼の「エコ宣言」全員成功</strong>：生存者全員が被らないエコ行動を1回宣言できると翌朝 <span class="text-emerald-400 font-bold">-10%</span></li>
+                        <li><strong>昼の追放投票</strong>：誰かが追放（脱落）されると <span class="text-rose-400 font-bold">+15%</span>（ミュータント追放時はさらに+30%で計+45%＆即時終了）</li>
                         <li><strong>テロリストの夜「不法投棄」</strong>：夜の襲撃をスキップして選択すると <span class="text-rose-400 font-bold">+30%</span></li>
                         <li><strong>植林ボランティアの能力</strong>：ゲーム中1回、昼の議論開始時に宣言すると <span class="text-emerald-400 font-bold">-20%</span></li>
                         <li><strong class="text-amber-400">スモッグ警報（80%以上）</strong>：環境調査員の調査が<strong>50%の確率で失敗（結果が「不明」）</strong>になる！</li>
@@ -261,7 +260,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
                             <div class="font-bold text-emerald-400 mb-1">🌿 エコ市民（市民陣営）</div>
-                            <p class="text-xs text-zinc-400">特殊能力なし。推理とエコ宣言で街を守る。</p>
+                            <p class="text-xs text-zinc-400">特殊能力なし。チャットでの推理と投票で街を守り、テロリストを追放しよう。</p>
                         </div>
                         <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
                             <div class="font-bold text-emerald-400 mb-1">🔍 環境調査員（市民陣営 / 占い師）</div>
@@ -269,7 +268,7 @@
                         </div>
                         <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
                             <div class="font-bold text-neonpink-500 mb-1">🏭 環境破壊テロリスト（テロリスト陣営）</div>
-                            <p class="text-xs text-zinc-400">毎晩「1人を襲撃して脱落させる」か、襲撃を諦めて「不法投棄（汚染度+30%）」のどちらかを選ぶ。</p>
+                            <p class="text-xs text-zinc-400">毎晩「1人を襲撃して死亡させる」か、襲撃を諦めて「不法投棄（汚染度+30%）」のどちらかを選ぶ。</p>
                         </div>
                         <div class="p-3.5 rounded-xl bg-obsidian-950 border border-zinc-800">
                             <div class="font-bold text-amber-400 mb-1">🦊 ミュータント（6人〜 / 第三陣営）</div>
@@ -470,7 +469,7 @@
                             都市を浄化するか、<span class="text-neonpink-500">汚染で崩壊</span>させるか。
                         </h1>
                         <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                            議論中の「エコ宣言」で汚染度を下げつつ、潜伏する環境破壊テロリストを追放せよ。公開ルームでのランダム対戦、または合言葉（パスワード）を使った仲間内対戦が可能です。
+                            議論チャットで推理を交わし、潜伏する環境破壊テロリストを追放せよ。公開ルームでのランダム対戦、または合言葉（パスワード）を使った仲間内対戦が可能です。
                         </p>
                     </div>
                     <div class="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -612,33 +611,33 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div class="lg:col-span-7 space-y-4">
-                    <div id="my-role-banner" class="hidden panel-surface rounded-2xl p-4 border border-neonpink-500/40 bg-gradient-to-r from-obsidian-900 to-obsidian-850">
+                <div class="lg:col-span-6 space-y-4">
+                    <div id="my-role-banner" class="hidden panel-surface rounded-2xl p-4 sm:p-5 border-2 border-neonpink-500/50 bg-gradient-to-r from-obsidian-900 to-obsidian-850 shadow-lg">
                         <div class="flex items-start justify-between gap-4">
                             <div>
-                                <div class="text-[11px] font-bold uppercase tracking-wider text-neonpink-400 mb-0.5">YOUR ASSIGNED ROLE // あなたの役職</div>
-                                <div class="flex items-center gap-2">
-                                    <h3 id="my-role-name" class="text-lg sm:text-xl font-black text-white">🌿 エコ市民</h3>
-                                    <span id="my-role-team" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">エコ市民陣営</span>
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider text-neonpink-400 mb-1">YOUR ROLE // あなたの役職</div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 id="my-role-name" class="text-xl sm:text-2xl font-black text-white">🌿 エコ市民</h3>
+                                    <span id="my-role-team" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">エコ市民陣営</span>
                                 </div>
-                                <p id="my-role-desc" class="text-xs text-zinc-300 mt-1 leading-relaxed"></p>
-                                <div id="my-teammates-info" class="hidden mt-2 text-xs font-bold text-neonpink-400 bg-neonpink-500/10 px-3 py-1.5 rounded-lg border border-neonpink-500/20"></div>
+                                <p id="my-role-desc" class="text-xs sm:text-sm text-zinc-200 mt-1.5 leading-relaxed"></p>
+                                <div id="my-teammates-info" class="hidden mt-2.5 text-xs font-bold text-neonpink-300 bg-neonpink-500/15 px-3 py-2 rounded-xl border border-neonpink-500/30"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div id="game-action-panel" class="panel-surface rounded-2xl p-5 border border-zinc-800 space-y-4">
+                    <div id="game-action-panel" class="panel-surface rounded-2xl p-4 sm:p-5 border border-zinc-800 space-y-4">
                         <div id="phase-waiting-ui" class="space-y-4">
-                            <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
                                     <h3 class="font-bold text-white text-base">メンバー集結中</h3>
-                                    <p class="text-xs text-zinc-400">4人〜10人でゲームを開始できます。人数が足りない場合はAI住民を追加してすぐ遊べます。</p>
+                                    <p class="text-xs text-zinc-400 mt-0.5">4〜10人で開始可能。人数が足りない場合はAI住民を追加してすぐ遊べます。</p>
                                 </div>
                                 <div id="host-controls" class="hidden flex flex-wrap gap-2">
-                                    <button onclick="addBotPlayer()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
+                                    <button onclick="addBotPlayer()" class="flex-1 sm:flex-none px-4 py-3 sm:py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold border border-zinc-700 transition">
                                         + AI住民を追加
                                     </button>
-                                    <button onclick="startGameMatch()" class="px-5 py-2 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold shadow-lg shadow-neonpink-500/25 transition">
+                                    <button onclick="startGameMatch()" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold shadow-lg shadow-neonpink-500/25 transition">
                                         ゲーム開始！
                                     </button>
                                 </div>
@@ -648,54 +647,30 @@
                         <div id="phase-day-ui" class="hidden space-y-4">
                             <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                                 <div>
-                                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">DAY PHASE // 議論＆エコ宣言</span>
-                                    <h3 id="day-header-title" class="text-lg font-black text-white">1日目・昼のエコ会議</h3>
+                                    <span class="text-xs font-extrabold text-amber-400 uppercase tracking-wider">DAY PHASE // 昼の議論タイム</span>
+                                    <h3 id="day-header-title" class="text-lg sm:text-xl font-black text-white mt-0.5">1日目・昼のエコ会議</h3>
                                 </div>
-                                <div class="text-right">
-                                    <div class="text-[11px] text-zinc-400">エコ宣言達成状況</div>
-                                    <div id="eco-progress-text" class="text-sm font-black text-emerald-400">0 / 0 人完了</div>
-                                </div>
+                                <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+                                    💬 チャットで推理中
+                                </span>
                             </div>
 
-                            <div id="forester-skill-box" class="hidden p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex items-center justify-between gap-3">
+                            <div class="p-3.5 rounded-xl bg-obsidian-950/90 border border-zinc-800 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                右側（スマホでは下）の<strong>リアルタイムチャット</strong>で議論を行い、怪しい人物を絞り込んでください。準備ができたら投票フェーズへ進みます。
+                            </div>
+
+                            <div id="forester-skill-box" class="hidden p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
                                     <div class="text-xs font-bold text-emerald-300">🌲 植林ボランティア特殊能力（ゲーム中1回）</div>
-                                    <p class="text-[11px] text-zinc-300">今すぐ植林宣言を行い、都市の汚染度を即座に -20% 下げます。</p>
+                                    <p class="text-xs text-zinc-300 mt-0.5">今すぐ植林宣言を行い、都市の汚染度を即座に -20% 下げます。</p>
                                 </div>
-                                <button id="btn-use-forester" onclick="useForesterAbility()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-obsidian-950 font-black text-xs shrink-0 transition">
+                                <button id="btn-use-forester" onclick="useForesterAbility()" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-obsidian-950 font-black text-xs shrink-0 transition">
                                     植林宣言 (-20%)
                                 </button>
                             </div>
 
-                            <div id="eco-declaration-box" class="bg-obsidian-950 p-4 rounded-xl border border-zinc-800 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-white">🌱 あなたの「エコ宣言」（1人1回・他プレイヤーと被り禁止）</span>
-                                    <span class="text-[11px] text-zinc-400">全員被らず達成で翌朝 -10%</span>
-                                </div>
-                                <div class="flex gap-2">
-                                    <input id="eco-custom-input" type="text" maxlength="60" placeholder="例：マイバッグを持参してレジ袋を断りました！" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-900 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-xs text-white">
-                                    <button onclick="submitEcoDeclaration()" class="px-4 py-2 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-bold text-xs shrink-0 transition">
-                                        宣言する
-                                    </button>
-                                </div>
-                                <div>
-                                    <div class="text-[11px] text-zinc-400 mb-1.5">セリフ集からワンタップ入力：</div>
-                                    <div class="flex gap-1.5 mb-2">
-                                        <button onclick="renderEcoPresets('clean')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-emerald-300 font-semibold">🌿 王道クリーン</button>
-                                        <button onclick="renderEcoPresets('rp')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-sky-300 font-semibold">🎭 世界観RP</button>
-                                        <button onclick="renderEcoPresets('bluff')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-neonpink-400 font-semibold">🔥 揺さぶり・疑心暗鬼</button>
-                                    </div>
-                                    <div id="eco-preset-list" class="max-h-28 overflow-y-auto space-y-1 pr-1"></div>
-                                </div>
-                            </div>
-
-                            <div class="space-y-1.5">
-                                <div class="text-xs font-bold text-zinc-400">本日のエコ宣言ログ</div>
-                                <div id="eco-declarations-log" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
-                            </div>
-
                             <div id="day-host-next" class="hidden pt-2 border-t border-zinc-800 flex justify-end">
-                                <button onclick="advanceToVotePhase()" class="px-5 py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold shadow-lg shadow-neonpink-500/20 transition">
+                                <button onclick="advanceToVotePhase()" class="w-full sm:w-auto px-6 py-3.5 sm:py-3 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs sm:text-sm font-black shadow-lg shadow-neonpink-500/25 transition">
                                     議論終了 → 夕方（追放投票）へ進む
                                 </button>
                             </div>
@@ -703,77 +678,106 @@
 
                         <div id="phase-vote-ui" class="hidden space-y-4">
                             <div class="border-b border-zinc-800 pb-3">
-                                <span class="text-xs font-bold text-neonpink-400 uppercase tracking-wider">EVENING PHASE // 追放投票</span>
-                                <h3 id="vote-header-title" class="text-lg font-black text-white">ドームから追放する1名を投票</h3>
-                                <p class="text-xs text-zinc-400 mt-0.5">追放が行われると汚染度が +15% 上昇します。（ミュータント追放時はさらに+30%＆単独勝利）</p>
+                                <span class="text-xs font-extrabold text-neonpink-400 uppercase tracking-wider">EVENING PHASE // 追放投票</span>
+                                <h3 id="vote-header-title" class="text-lg sm:text-xl font-black text-white mt-0.5">ドームから追放する1名を投票</h3>
+                                <p class="text-xs text-zinc-400 mt-1">追放（脱落）が行われると汚染度が +15% 上昇します。（ミュータント追放時はさらに+30%上昇＆即時終了）</p>
                             </div>
                             <div id="vote-candidates-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-                            <div id="vote-status-text" class="text-xs text-zinc-400 text-center py-1"></div>
+                            <div id="vote-status-text" class="text-xs font-bold text-zinc-300 text-center py-1"></div>
                         </div>
 
                         <div id="phase-night-ui" class="hidden space-y-4">
                             <div class="border-b border-zinc-800 pb-3">
-                                <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">NIGHT PHASE // 夜の隠密行動</span>
-                                <h3 id="night-header-title" class="text-lg font-black text-white">エコ・ドームに夜が訪れました</h3>
+                                <span class="text-xs font-extrabold text-indigo-400 uppercase tracking-wider">NIGHT PHASE // 夜の隠密行動</span>
+                                <h3 id="night-header-title" class="text-lg sm:text-xl font-black text-white mt-0.5">エコ・ドームに夜が訪れました</h3>
                             </div>
-                            <div id="night-private-report" class="hidden p-3.5 rounded-xl bg-obsidian-950 border border-neonpink-500/40 text-xs text-white leading-relaxed"></div>
+                            <div id="night-private-report" class="hidden p-4 rounded-xl bg-obsidian-950 border border-neonpink-500/50 text-xs sm:text-sm text-white leading-relaxed font-medium"></div>
                             <div id="night-action-controls" class="space-y-2.5"></div>
-                            <div id="night-status-text" class="text-xs text-zinc-400 text-center py-1"></div>
+                            <div id="night-status-text" class="text-xs font-bold text-zinc-300 text-center py-1"></div>
                         </div>
 
                         <div id="phase-ended-ui" class="hidden space-y-4">
-                            <div class="p-5 rounded-2xl bg-gradient-to-br from-obsidian-950 to-zinc-900 border border-neonpink-500/50 text-center space-y-2">
-                                <div class="text-xs font-bold tracking-widest text-neonpink-400 uppercase">MATCH RESULT</div>
-                                <h3 id="result-winner-banner" class="text-2xl font-black text-white">エコ市民陣営の勝利！</h3>
-                                <p id="result-reason-text" class="text-xs text-zinc-300"></p>
+                            <div id="result-summary-card" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-obsidian-950 via-zinc-900 to-obsidian-950 border-2 border-neonpink-500 text-center space-y-3 shadow-2xl">
+                                <div id="result-personal-outcome" class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-widest uppercase bg-neonpink-500/20 text-neonpink-300 border border-neonpink-400/40">
+                                    MATCH RESULT
+                                </div>
+                                <h3 id="result-winner-banner" class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                                    エコ市民陣営の勝利！
+                                </h3>
+                                <p id="result-reason-text" class="text-xs sm:text-sm text-zinc-200 leading-relaxed max-w-lg mx-auto"></p>
                             </div>
                             <div class="space-y-2">
-                                <div class="text-xs font-bold text-zinc-400">全プレイヤーの正体公開</div>
+                                <div class="text-xs font-bold text-zinc-400">全プレイヤーの正体・最終状態</div>
                                 <div id="result-roles-reveal" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                             </div>
                             <div id="ended-host-controls" class="hidden flex justify-center pt-2">
-                                <button onclick="resetRoomToLobby()" class="px-6 py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs font-bold transition">
+                                <button onclick="resetRoomToLobby()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white text-xs sm:text-sm font-black transition shadow-lg shadow-neonpink-500/25">
                                     同じメンバーで次の試合へ（待機室に戻る）
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="panel-surface rounded-2xl p-5 border border-zinc-800">
+                    <div class="panel-surface rounded-2xl p-4 sm:p-5 border border-zinc-800">
                         <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">PLAYERS IN DOME</h3>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">PLAYERS IN DOME // 参加者一覧</h3>
                             <span id="room-player-count" class="text-xs font-bold text-white">0 / 6</span>
                         </div>
-                        <div id="room-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                        <div id="room-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3"></div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 flex flex-col gap-4">
-                    <div class="panel-surface rounded-2xl p-4 border border-zinc-800 flex flex-col h-56">
+                <div class="lg:col-span-6 flex flex-col gap-4">
+                    <div class="panel-surface rounded-2xl p-4 border border-zinc-800 flex flex-col h-44 sm:h-48">
                         <div class="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800">
-                            <span class="text-xs font-bold text-neonpink-400 flex items-center gap-1.5">
+                            <span class="text-xs font-extrabold text-neonpink-400 flex items-center gap-1.5">
                                 <span>🎙️ GM（ゲームマスター）進行アナウンス</span>
                             </span>
                         </div>
                         <div id="gm-log-feed" class="flex-1 overflow-y-auto space-y-2 text-xs pr-1"></div>
                     </div>
 
-                    <div class="panel-surface rounded-2xl p-4 border border-zinc-800 flex flex-col h-96">
-                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800">
-                            <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                <span>ルーム限定リアルタイムチャット</span>
+                    <div class="panel-surface rounded-2xl p-4 sm:p-5 border border-zinc-800 flex flex-col h-[440px] sm:h-[540px]">
+                        <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-zinc-800">
+                            <span class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>議論＆推理リアルタイムチャット</span>
                             </span>
-                            <span class="text-[10px] text-zinc-500">※この試合の参加者のみ閲覧可能</span>
+                            <span class="text-[10px] text-zinc-400">参加者のみ閲覧可能</span>
                         </div>
-                        <div id="room-chat-feed" class="flex-1 overflow-y-auto space-y-2.5 pr-1 mb-3"></div>
+                        <div id="room-chat-feed" class="flex-1 overflow-y-auto space-y-3 pr-1 mb-3"></div>
                         <form onsubmit="sendRoomChatMessage(event)" class="flex gap-2">
-                            <input id="room-chat-input" type="text" maxlength="120" placeholder="ニックネームで発言・推理を共有..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-xs text-white">
-                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-bold text-xs transition shrink-0">
+                            <input id="room-chat-input" type="text" maxlength="160" placeholder="推理やアリバイを発言しよう..." class="flex-1 px-4 py-3 rounded-xl bg-obsidian-950 border border-zinc-800 focus:border-neonpink-500 focus:outline-none text-sm text-white">
+                            <button type="submit" class="px-5 py-3 rounded-xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-black text-xs sm:text-sm transition shrink-0 shadow-lg shadow-neonpink-500/20">
                                 送信
                             </button>
                         </form>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 勝敗特大表示オーバーレイモーダル -->
+        <div id="big-result-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+            <div id="big-result-box" class="panel-surface rounded-3xl max-w-lg w-full p-7 sm:p-10 border-2 border-neonpink-500 shadow-2xl text-center space-y-5 relative overflow-hidden">
+                <div class="absolute -inset-10 bg-gradient-to-tr from-sky-500/10 via-transparent to-rose-500/10 pointer-events-none"></div>
+                <div class="relative z-10 space-y-3">
+                    <div id="big-result-sub" class="text-xs sm:text-sm font-black tracking-[0.25em] uppercase text-sky-400">
+                        GAME SET
+                    </div>
+                    <h2 id="big-result-headline" class="text-4xl sm:text-6xl font-black tracking-tight text-white drop-shadow-lg">
+                        勝利！
+                    </h2>
+                    <div id="big-result-team-title" class="text-base sm:text-xl font-extrabold text-neonpink-400 pt-1">
+                        🌿 エコ市民陣営の勝利！
+                    </div>
+                    <p id="big-result-desc" class="text-xs sm:text-sm text-zinc-200 leading-relaxed pt-1">
+                    </p>
+                </div>
+                <div class="relative z-10 pt-3">
+                    <button onclick="closeBigResultModal()" class="w-full py-3.5 rounded-2xl bg-neonpink-500 hover:bg-neonpink-600 text-white font-black text-sm sm:text-base shadow-xl shadow-neonpink-500/30 transition">
+                        結果詳細と役職一覧を見る
+                    </button>
                 </div>
             </div>
         </div>
@@ -984,7 +988,7 @@
             },
             {
                 title: '2. 都市の「汚染度ゲージ」に注意！',
-                desc: '追放投票(+15%)やテロリストの夜の不法投棄(+30%)で汚染度が上昇し、100%で都市崩壊（テロリスト勝利）！昼の議論で生存者全員が被らない「エコ宣言」をすると翌朝-10%浄化できます。',
+                desc: '追放投票（脱落 +15%）やテロリストの夜の不法投棄（+30%）で汚染度が上昇し、100%で都市崩壊（テロリスト勝利）！チャットで推理してテロリストを早急に追放しよう。',
                 svg: `<svg viewBox="0 0 320 140" class="w-full h-full">
                     <rect x="30" y="42" width="260" height="24" rx="12" fill="#18181b" stroke="#334155" stroke-width="2"/>
                     <rect x="34" y="46" width="195" height="16" rx="8" fill="url(#gaugeGrad)"/>
@@ -996,8 +1000,8 @@
                         </linearGradient>
                     </defs>
                     <text x="160" y="28" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">汚染度ゲージ（80%以上でスモッグ警報 / 100%で崩壊）</text>
-                    <rect x="35" y="82" width="115" height="38" rx="10" fill="#064e3b" fill-opacity="0.4" stroke="#10b981" stroke-width="1.5"/>
-                    <text x="92" y="105" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">🌱 全員エコ宣言 -10%</text>
+                    <rect x="35" y="82" width="115" height="38" rx="10" fill="#4c0519" fill-opacity="0.4" stroke="#f43f5e" stroke-width="1.5"/>
+                    <text x="92" y="105" fill="#fda4af" font-size="11" font-weight="bold" text-anchor="middle">🚪 投票追放 +15%</text>
                     <rect x="170" y="82" width="115" height="38" rx="10" fill="#4c0519" fill-opacity="0.4" stroke="#f43f5e" stroke-width="1.5"/>
                     <text x="227" y="105" fill="#fda4af" font-size="11" font-weight="bold" text-anchor="middle">☣️ 不法投棄 +30%</text>
                 </svg>`
@@ -1075,35 +1079,6 @@
             nextBtn.textContent = currentOnboardStep === ONBOARDING_SLIDES.length - 1 ? 'ゲームを始める！' : '次へ →';
         }
 
-        const ECO_PRESETS = {
-            clean: [
-                "買い物には必ずマイバッグを持参して、レジ袋は1枚ももらっていません！",
-                "ペットボトルはキャップとラベルを綺麗に剥がして、分別回収に出しました！",
-                "使っていない部屋の電気とコンセントは、こまめに抜いて節電しています！",
-                "マイボトルに水を入れて持ち歩いているので、プラスチックごみはゼロです！",
-                "歯磨きや洗顔の間は、必ず蛇口を閉めて節水しています！",
-                "移動は車を使わず、すべて自転車と徒歩でCO2を削減しています！",
-                "エアコンの設定温度は夏は28度、冬は20度を徹底しています！"
-            ],
-            rp: [
-                "昨晩は生ゴミをコンポストに入れて、自宅のベランダ菜園の肥料にしました！",
-                "破れた靴下は捨てずに縫い直して、もう3年も履き続けています！",
-                "昨日の夕食は冷蔵庫の残り物をすべて使い切り、食品ロスをゼロにしました！",
-                "お風呂の残り湯は洗濯機と庭の水やりに再利用しています！",
-                "割り箸は使わず、常にマイ箸をポケットに入れて持ち歩いています！",
-                "古新聞と段ボールを紐で綺麗に縛って、今朝リサイクルステーションに出しました！",
-                "プラスチック製のストローは断り、ステンレス製のマイストローを使っています！"
-            ],
-            bluff: [
-                "私は昨日、落ちていた空き缶を拾ってゴミ箱に入れました！（……あなたが捨てたんじゃないですよね？）",
-                "私は地産地消の地元野菜しか食べません！輸送コストのCO2まで計算しています！",
-                "スマホの画面の明るさを最低にして、バッテリー消費と充電回数を減らしています！",
-                "紙のレシートは断り、すべて電子レシートにして森林伐採を防いでいます！",
-                "洋服はファストファッションを買わず、古着屋でリユース品だけを選んでいます！",
-                "シャワーは3分以内で済ませています！長風呂してガスを無駄遣いしている怪しい人は誰ですか？"
-            ]
-        };
-
         const ROLES_META = {
             citizen: {
                 id: 'citizen',
@@ -1111,7 +1086,7 @@
                 team: 'citizen',
                 teamLabel: 'エコ市民陣営',
                 badgeClass: 'bg-emerald-500/20 text-emerald-300',
-                desc: '特殊能力なし。議論での推理と、被らない「エコ宣言」で街の汚染を防ぎ、テロリストを追放しよう。'
+                desc: '特殊能力なし。チャットでの推理と投票で街の汚染を防ぎ、テロリストを追放しよう。'
             },
             investigator: {
                 id: 'investigator',
@@ -1127,7 +1102,7 @@
                 team: 'terrorist',
                 teamLabel: 'テロリスト陣営',
                 badgeClass: 'bg-neonpink-500/20 text-neonpink-400',
-                desc: '毎晩「市民1人を襲撃して脱落させる」か、襲撃を諦めて「不法投棄（汚染度+30%）」のどちらかを選ぶ。'
+                desc: '毎晩「市民1人を襲撃して死亡させる」か、襲撃を諦めて「不法投棄（汚染度+30%）」のどちらかを選ぶ。'
             },
             mutant: {
                 id: 'mutant',
@@ -1135,7 +1110,7 @@
                 team: 'mutant',
                 teamLabel: '第三陣営',
                 badgeClass: 'bg-amber-500/20 text-amber-300',
-                desc: '昼の投票で追放されたら即座に単独勝ち抜け勝利！追放時、置き土産として汚染度が+30%上昇する（夜の襲撃で死亡すると敗北）。'
+                desc: '昼の投票で追放（脱落）された瞬間に勝ち抜け勝利！置き土産として汚染度が+30%上昇し、ミュータントだったことが告げられて試合終了となる。（夜の襲撃で死亡すると敗北）'
             },
             recycler: {
                 id: 'recycler',
@@ -1289,7 +1264,6 @@
             }
         };
 
-        // ゲストとしてログインなしで入室する処理（忠告確認付き）
         window.handleGuestEnter = async function() {
             const ok = await showConfirm(
                 '⚠️ ゲスト入室のご注意',
@@ -1412,7 +1386,6 @@
             }
 
             if (user.isAnonymous) {
-                // handleGuestEnter側でセットアップ済みならそのまま維持
                 if (isGuestMode && myProfile) return;
                 isGuestMode = true;
                 currentUser = user;
@@ -1907,6 +1880,7 @@
                 equippedTitle: profile.equippedTitle || '新米ドーム住民',
                 isBot,
                 alive: true,
+                deathReason: null,
                 role: null,
                 foresterUsed: false,
                 joinedAt: Date.now()
@@ -1983,7 +1957,7 @@
 
             const me = currentRoomData?.players?.[currentUser.uid];
             if (currentRoomData?.status !== 'waiting' && currentRoomData?.status !== 'ended' && me && !me.alive) {
-                showToast('脱落したプレイヤーは生存者チャットに発言できません', 'error');
+                showToast('脱落・死亡したプレイヤーは生存者チャットに発言できません', 'error');
                 return;
             }
 
@@ -2080,6 +2054,7 @@
                 updatedPlayers[uid] = {
                     ...currentRoomData.players[uid],
                     alive: true,
+                    deathReason: null,
                     role: deck[idx],
                     foresterUsed: false
                 };
@@ -2105,91 +2080,13 @@
                 day: 1,
                 pollution: 0,
                 players: updatedPlayers,
-                ecoDeclarations: {},
                 votes: {},
                 runoffCandidates: null,
                 nightActions: {},
                 privateReports,
                 gmLogs: initLogs
             });
-
-            triggerBotEcoDeclarations(roomRef, updatedPlayers, {});
         };
-
-        window.renderEcoPresets = function(category) {
-            const list = document.getElementById('eco-preset-list');
-            const items = ECO_PRESETS[category] || [];
-            list.innerHTML = items.map(text => `
-                <button type="button" onclick="selectEcoPreset('${text.replace(/'/g, "\\'")}')" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-obsidian-900 hover:bg-zinc-800 text-[11px] text-zinc-300 transition truncate">
-                    ${escapeHtml(text)}
-                </button>
-            `).join('');
-        };
-
-        window.selectEcoPreset = function(text) {
-            document.getElementById('eco-custom-input').value = text;
-        };
-
-        window.submitEcoDeclaration = async function() {
-            if (!currentRoomData || currentRoomData.status !== 'day') return;
-            const me = currentRoomData.players[currentUser.uid];
-            if (!me || !me.alive) return;
-
-            const decs = { ...(currentRoomData.ecoDeclarations || {}) };
-            if (decs[currentUser.uid]) {
-                showToast('あなたはすでに本日のエコ宣言を完了しています', 'info');
-                return;
-            }
-            const text = document.getElementById('eco-custom-input').value.trim();
-            if (!text) {
-                showToast('エコ行動を入力またはプリセットから選択してください', 'error');
-                return;
-            }
-
-            const existingTexts = Object.values(decs).map(d => d.text.trim());
-            if (existingTexts.includes(text)) {
-                showToast('他のプレイヤーと宣言内容が被っています！別のエコ行動を宣言してください', 'error');
-                return;
-            }
-
-            decs[currentUser.uid] = {
-                uid: currentUser.uid,
-                nickname: me.nickname,
-                text,
-                ts: Date.now()
-            };
-            document.getElementById('eco-custom-input').value = '';
-            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
-            await updateDoc(roomRef, { ecoDeclarations: decs });
-            showToast('エコ宣言を行いました！', 'success');
-        };
-
-        async function triggerBotEcoDeclarations(roomRef, players, currentDecs) {
-            const bots = Object.values(players).filter(p => p.isBot && p.alive && !currentDecs[p.uid]);
-            if (bots.length === 0) return;
-
-            const allPresets = [...ECO_PRESETS.clean, ...ECO_PRESETS.rp, ...ECO_PRESETS.bluff];
-            shuffleArray(allPresets);
-            const updatedDecs = { ...currentDecs };
-            const usedTexts = new Set(Object.values(updatedDecs).map(d => d.text));
-
-            bots.forEach((b, idx) => {
-                const chosen = allPresets.find(t => !usedTexts.has(t)) || `エコ活動その${idx + 1}を実践しました！`;
-                usedTexts.add(chosen);
-                updatedDecs[b.uid] = {
-                    uid: b.uid,
-                    nickname: b.nickname,
-                    text: chosen,
-                    ts: Date.now() + idx * 100
-                };
-            });
-
-            setTimeout(async () => {
-                try {
-                    await updateDoc(roomRef, { ecoDeclarations: updatedDecs });
-                } catch (e) {}
-            }, 1500);
-        }
 
         window.useForesterAbility = async function() {
             if (!currentRoomData || currentRoomData.status !== 'day') return;
@@ -2321,20 +2218,20 @@
 
             if (exiledId) {
                 const target = updatedPlayers[exiledId];
-                updatedPlayers[exiledId] = { ...target, alive: false };
+                updatedPlayers[exiledId] = { ...target, alive: false, deathReason: 'exiled' };
                 pollution += 15;
                 logs.push({
-                    text: `投票の結果、【${target.nickname}】の追放が決定しました。追放の影響により、汚染度が +15% 上昇します（現在 ${pollution}%）。`,
+                    text: `🚪 投票の結果、【${target.nickname}】が追放され「脱落」となりました。追放の影響により、汚染度が +15% 上昇します（現在 ${pollution}%）。`,
                     ts: Date.now()
                 });
 
                 if (target.role === 'mutant') {
                     pollution += 30;
                     logs.push({
-                        text: `🦊 なんと、追放された【${target.nickname}】はミュータントでした！ミュータントは単独勝ち抜け勝利となります！さらに変異体の置き土産により、汚染度が追加で +30% 上昇します（計 ${pollution}%）！`,
+                        text: `🦊 衝撃の事実！脱落した【${target.nickname}】の正体は【ミュータント】でした！置き土産として汚染度が +30% 上昇（計 ${pollution}%）し、ミュータントの勝ち抜け勝利で試合終了となります！`,
                         ts: Date.now() + 1
                     });
-                    await finalizeGameResult(roomRef, roomState, updatedPlayers, pollution, 'mutant', `ミュータント（${target.nickname}）が昼の投票で追放され、単独勝ち抜け勝利を達成！`, logs, exiledId);
+                    await finalizeGameResult(roomRef, roomState, updatedPlayers, pollution, 'mutant', `追放された【${target.nickname}】はミュータントでした！置き土産で汚染度が+30%上昇（計${pollution}%）し、ミュータントの単独勝ち抜け勝利で終了！`, logs, exiledId);
                     return;
                 }
             }
@@ -2442,14 +2339,6 @@
             const logs = [...(roomState.gmLogs || [])];
             const nextReports = {};
 
-            const decCount = Object.keys(roomState.ecoDeclarations || {}).length;
-            const prevAliveCount = alivePlayers.length + (roomState.lastExiledId ? 1 : 0);
-            let ecoBonusMsg = '';
-            if (decCount >= prevAliveCount && prevAliveCount > 0) {
-                pollution = Math.max(0, pollution - 10);
-                ecoBonusMsg = '🌱 昨日のエコ宣言が全員重複なしで成功したため、汚染度が -10% 減少しました！';
-            }
-
             alivePlayers.forEach(p => {
                 if (p.role === 'investigator' && actions[p.uid]?.target) {
                     const targetId = actions[p.uid].target;
@@ -2482,29 +2371,28 @@
 
             const nextDay = (roomState.day || 1) + 1;
             logs.push({ text: `【朝フェーズ】朝が来ました。${nextDay}日目・昼のエコ会議を始めます。`, ts: Date.now() });
-            if (ecoBonusMsg) logs.push({ text: ecoBonusMsg, ts: Date.now() + 1 });
 
             if (isDumping) {
                 pollution += 30;
                 logs.push({
-                    text: `🏭 昨晩は誰も脱落しませんでしたが、大規模な【不法投棄】が行われ、汚染度が +30% 上昇しました！`,
+                    text: `🏭 昨晩は誰も死亡しませんでしたが、大規模な【不法投棄】が行われ、汚染度が +30% 上昇しました！`,
                     ts: Date.now() + 2
                 });
             } else if (attackTargetId && updatedPlayers[attackTargetId]?.alive) {
                 if (guardedIds.has(attackTargetId)) {
                     logs.push({
-                        text: `🛡️ 昨晩、テロリストの襲撃がありましたが、グリーン・ガードの護衛により誰も脱落しませんでした！`,
+                        text: `🛡️ 昨晩、テロリストの襲撃がありましたが、グリーン・ガードの護衛により誰も死亡しませんでした！`,
                         ts: Date.now() + 2
                     });
                 } else {
-                    updatedPlayers[attackTargetId] = { ...updatedPlayers[attackTargetId], alive: false };
+                    updatedPlayers[attackTargetId] = { ...updatedPlayers[attackTargetId], alive: false, deathReason: 'attacked' };
                     logs.push({
-                        text: `💀 昨晩、テロリストの汚染攻撃により【${updatedPlayers[attackTargetId].nickname}】が体調不良で脱落しました。`,
+                        text: `💀 昨晩、テロリストの汚染襲撃により【${updatedPlayers[attackTargetId].nickname}】が「死亡」しました。`,
                         ts: Date.now() + 2
                     });
                 }
             } else {
-                logs.push({ text: `昨晩は誰も脱落しませんでした。`, ts: Date.now() + 2 });
+                logs.push({ text: `昨晩は誰も死亡しませんでした。`, ts: Date.now() + 2 });
             }
 
             logs.push({ text: `現在の都市の汚染度ゲージは【${pollution}%】です。`, ts: Date.now() + 3 });
@@ -2522,52 +2410,49 @@
                 day: nextDay,
                 pollution,
                 players: updatedPlayers,
-                ecoDeclarations: {},
                 votes: {},
                 runoffCandidates: null,
                 nightActions: {},
                 privateReports: nextReports,
                 gmLogs: logs
             });
-
-            triggerBotEcoDeclarations(roomRef, updatedPlayers, {});
         }
 
-        function evaluateWinCondition(players, pollution) {
-            if (pollution >= 100) {
-                return {
-                    winner: 'terrorist',
-                    reason: `都市の汚染度ゲージが【${pollution}%】に達し、エコ・ドームが環境崩壊しました！テロリスト陣営の勝利です！`
-                };
-            }
-            const alive = Object.values(players).filter(p => p.alive);
+        function evaluateWinCondition(playersMap, pollution) {
+            const alive = Object.values(playersMap).filter(p => p.alive);
             const aliveTerrorists = alive.filter(p => p.role === 'terrorist').length;
             const aliveCitizens = alive.filter(p => p.role !== 'terrorist' && p.role !== 'mutant').length;
 
+            if (pollution >= 100) {
+                return {
+                    winner: 'terrorist',
+                    reason: `都市の汚染度ゲージが【${pollution}%】に到達し、エコ・ドームは汚染崩壊しました！環境破壊テロリスト陣営の勝利です！`
+                };
+            }
             if (aliveTerrorists === 0) {
                 return {
                     winner: 'citizen',
-                    reason: '環境破壊テロリストを全員追放しました！エコ市民陣営の勝利です！'
+                    reason: '紛れ込んでいた環境破壊テロリストを全員追放しました！エコ・ドームのクリーン環境は守り抜かれました！'
                 };
             }
             if (aliveCitizens <= aliveTerrorists) {
                 return {
                     winner: 'terrorist',
-                    reason: `生存市民数（${aliveCitizens}名）がテロリスト数（${aliveTerrorists}名）以下になりました！テロリスト陣営の勝利です！`
+                    reason: `生存するエコ市民の数（${aliveCitizens}人）がテロリストの数（${aliveTerrorists}人）以下となり、ドームは制圧されました！`
                 };
             }
             return null;
         }
 
-        async function finalizeGameResult(roomRef, roomState, players, pollution, winnerTeam, reasonText, logs, soloWinnerId = null) {
-            logs.push({ text: `🏆 【試合終了】${reasonText}`, ts: Date.now() + 10 });
+        async function finalizeGameResult(roomRef, roomState, updatedPlayers, pollution, winnerTeam, reason, logs, soloWinnerId) {
+            logs.push({ text: `🏁 【試合終了】${reason}`, ts: Date.now() + 10 });
             await updateDoc(roomRef, {
                 status: 'ended',
                 pollution,
-                players,
+                players: updatedPlayers,
                 winnerTeam,
-                winReason: reasonText,
-                soloWinnerId,
+                winReason: reason,
+                soloWinnerId: soloWinnerId || null,
                 gmLogs: logs
             });
         }
@@ -2579,44 +2464,80 @@
             if (recordedMatchKeys.has(matchKey)) return;
             recordedMatchKeys.add(matchKey);
 
-            if (isGuestMode) {
-                showToast('ゲストモードのため、この試合の戦績・称号は記録されませんでした', 'info');
-                return;
-            }
-
             const me = roomState.players?.[currentUser.uid];
-            if (!me) return;
+            if (me) {
+                const myRoleMeta = ROLES_META[me.role];
+                const isWin = (roomState.winnerTeam === 'mutant' && roomState.soloWinnerId === currentUser.uid) ||
+                              (roomState.winnerTeam !== 'mutant' && myRoleMeta?.team === roomState.winnerTeam);
+                showBigResultModal(isWin, roomState);
 
-            const myRoleMeta = ROLES_META[me.role];
-            const isWin = (roomState.winnerTeam === 'mutant' && roomState.soloWinnerId === currentUser.uid) ||
-                          (roomState.winnerTeam !== 'mutant' && myRoleMeta?.team === roomState.winnerTeam);
+                if (isGuestMode) {
+                    showToast('ゲストモードのため、この試合の戦績・称号は記録されませんでした', 'info');
+                    return;
+                }
 
-            const s = { ...(myProfile.stats || { games: 0, wins: 0, citizenWins: 0, terroristWins: 0, mutantWins: 0, roleWins: {} }) };
-            s.games = (s.games || 0) + 1;
-            if (isWin) {
-                s.wins = (s.wins || 0) + 1;
-                if (myRoleMeta.team === 'citizen') s.citizenWins = (s.citizenWins || 0) + 1;
-                if (myRoleMeta.team === 'terrorist') s.terroristWins = (s.terroristWins || 0) + 1;
-                if (myRoleMeta.team === 'mutant') s.mutantWins = (s.mutantWins || 0) + 1;
-                s.roleWins = { ...(s.roleWins || {}), [me.role]: ((s.roleWins?.[me.role] || 0) + 1) };
-            }
+                const stats = { ...(myProfile.stats || { games: 0, wins: 0, citizenWins: 0, terroristWins: 0, mutantWins: 0, roleWins: {} }) };
+                stats.games = (stats.games || 0) + 1;
+                if (isWin) {
+                    stats.wins = (stats.wins || 0) + 1;
+                    if (myRoleMeta?.team === 'citizen') stats.citizenWins = (stats.citizenWins || 0) + 1;
+                    if (myRoleMeta?.team === 'terrorist') stats.terroristWins = (stats.terroristWins || 0) + 1;
+                    if (myRoleMeta?.team === 'mutant') stats.mutantWins = (stats.mutantWins || 0) + 1;
+                    stats.roleWins = { ...(stats.roleWins || {}), [me.role]: ((stats.roleWins?.[me.role]) || 0) + 1 };
+                }
 
-            const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'profiles', currentUser.uid);
-            await updateDoc(profileRef, { stats: s });
-            myProfile.stats = s;
-            updateAccountUI();
-            if (isWin) {
-                showToast('勝利おめでとうございます！戦績と称号の解放状況が更新されました！', 'success');
-            } else {
-                showToast('戦績が記録されました。', 'info');
+                const profileRef = doc(db, 'artifacts', appId, 'public', 'data', 'profiles', currentUser.uid);
+                await updateDoc(profileRef, { stats });
+                myProfile.stats = stats;
+                updateAccountUI();
             }
         }
+
+        function showBigResultModal(isWin, roomState) {
+            const modal = document.getElementById('big-result-modal');
+            const box = document.getElementById('big-result-box');
+            const sub = document.getElementById('big-result-sub');
+            const headline = document.getElementById('big-result-headline');
+            const teamTitle = document.getElementById('big-result-team-title');
+            const desc = document.getElementById('big-result-desc');
+
+            const teamBannerText =
+                roomState.winnerTeam === 'citizen' ? '🌿 エコ市民陣営の勝利！' :
+                roomState.winnerTeam === 'terrorist' ? '🏭 環境破壊テロリスト陣営の勝利！' :
+                '🦊 ミュータント単独勝ち抜け勝利！';
+
+            if (isWin) {
+                box.className = 'panel-surface rounded-3xl max-w-lg w-full p-7 sm:p-10 border-2 border-sky-400 shadow-[0_0_50px_rgba(56,189,248,0.4)] text-center space-y-5 relative overflow-hidden';
+                sub.className = 'text-xs sm:text-sm font-black tracking-[0.25em] uppercase text-sky-400';
+                sub.textContent = 'VICTORY // CONGRATULATIONS';
+                headline.className = 'text-5xl sm:text-6xl font-black tracking-tight text-sky-300 drop-shadow-[0_0_20px_rgba(56,189,248,0.6)]';
+                headline.textContent = 'あなたの勝利！';
+            } else {
+                box.className = 'panel-surface rounded-3xl max-w-lg w-full p-7 sm:p-10 border-2 border-rose-500 shadow-[0_0_50px_rgba(244,63,94,0.35)] text-center space-y-5 relative overflow-hidden';
+                sub.className = 'text-xs sm:text-sm font-black tracking-[0.25em] uppercase text-rose-400';
+                sub.textContent = 'DEFEAT // GAME OVER';
+                headline.className = 'text-5xl sm:text-6xl font-black tracking-tight text-rose-400 drop-shadow-[0_0_20px_rgba(244,63,94,0.5)]';
+                headline.textContent = 'あなたの敗北…';
+            }
+
+            teamTitle.textContent = teamBannerText;
+            desc.textContent = roomState.winReason || '';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.closeBigResultModal = function() {
+            const modal = document.getElementById('big-result-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
 
         window.resetRoomToLobby = async function() {
             if (!currentRoomData || currentRoomData.hostId !== currentUser.uid) return;
             const updatedPlayers = {};
             Object.entries(currentRoomData.players || {}).forEach(([uid, p]) => {
-                updatedPlayers[uid] = { ...p, alive: true, role: null, foresterUsed: false };
+                updatedPlayers[uid] = { ...p, alive: true, deathReason: null, role: null, foresterUsed: false };
             });
             const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', currentRoomId);
             await updateDoc(roomRef, {
@@ -2624,7 +2545,6 @@
                 day: 1,
                 pollution: 0,
                 players: updatedPlayers,
-                ecoDeclarations: {},
                 votes: {},
                 runoffCandidates: null,
                 nightActions: {},
@@ -2715,9 +2635,6 @@
 
             if (r.status === 'day') {
                 document.getElementById('day-header-title').textContent = `${r.day}日目・昼のエコ会議`;
-                const aliveCount = playersArr.filter(p => p.alive).length;
-                const decs = Object.values(r.ecoDeclarations || {});
-                document.getElementById('eco-progress-text').textContent = `${decs.length} / ${aliveCount} 人完了`;
 
                 const foresterBox = document.getElementById('forester-skill-box');
                 if (me && me.alive && me.role === 'forester' && !me.foresterUsed) {
@@ -2725,24 +2642,6 @@
                 } else {
                     foresterBox.classList.add('hidden');
                 }
-
-                const decBox = document.getElementById('eco-declaration-box');
-                if (me && me.alive && !r.ecoDeclarations?.[me.uid]) {
-                    decBox.classList.remove('hidden');
-                    if (!document.getElementById('eco-preset-list').innerHTML) renderEcoPresets('clean');
-                } else {
-                    decBox.classList.add('hidden');
-                }
-
-                const logBox = document.getElementById('eco-declarations-log');
-                logBox.innerHTML = decs.length === 0
-                    ? `<div class="text-xs text-zinc-500 py-2">まだエコ宣言はありません。最初の宣言をしよう！</div>`
-                    : decs.map(d => `
-                        <div class="px-3 py-2 rounded-xl bg-obsidian-950 border border-zinc-800/80 text-xs flex items-start gap-2">
-                            <span class="font-bold text-emerald-400 shrink-0">${escapeHtml(d.nickname)}:</span>
-                            <span class="text-zinc-200">「${escapeHtml(d.text)}」</span>
-                        </div>
-                    `).join('');
 
                 document.getElementById('day-host-next').classList.toggle('hidden', !isHost);
             }
@@ -2802,7 +2701,8 @@
                 const myAct = r.nightActions?.[currentUser?.uid];
 
                 if (!me || !me.alive) {
-                    controls.innerHTML = `<div class="text-xs text-zinc-400 text-center py-3">あなたは脱落しているため、夜が明けるのを見守っています...</div>`;
+                    const statusWord = me?.deathReason === 'attacked' ? '死亡' : '脱落';
+                    controls.innerHTML = `<div class="text-xs text-zinc-400 text-center py-3">あなたは${statusWord}しているため、夜が明けるのを見守っています...</div>`;
                 } else if (myAct) {
                     controls.innerHTML = `<div class="p-3 rounded-xl bg-obsidian-950 border border-emerald-500/30 text-xs text-emerald-300 text-center font-bold">✓ 夜の行動を完了しました。他のプレイヤーの行動完了を待っています...</div>`;
                 } else {
@@ -2849,22 +2749,44 @@
             }
 
             if (r.status === 'ended') {
-                document.getElementById('result-winner-banner').textContent =
+                const teamBannerText =
                     r.winnerTeam === 'citizen' ? '🌿 エコ市民陣営の勝利！' :
                     r.winnerTeam === 'terrorist' ? '🏭 環境破壊テロリスト陣営の勝利！' :
                     '🦊 ミュータント単独勝ち抜け勝利！';
+                document.getElementById('result-winner-banner').textContent = teamBannerText;
                 document.getElementById('result-reason-text').textContent = r.winReason || '';
+
+                const personalBadge = document.getElementById('result-personal-outcome');
+                const summaryCard = document.getElementById('result-summary-card');
+                if (me) {
+                    const myRoleMeta = ROLES_META[me.role];
+                    const isWin = (r.winnerTeam === 'mutant' && r.soloWinnerId === currentUser.uid) ||
+                                  (r.winnerTeam !== 'mutant' && myRoleMeta?.team === r.winnerTeam);
+                    if (isWin) {
+                        personalBadge.textContent = '🏆 VICTORY // あなたの勝利！';
+                        personalBadge.className = 'inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-widest uppercase bg-sky-500/25 text-sky-300 border border-sky-400/50';
+                        summaryCard.className = 'p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-obsidian-950 via-sky-950/30 to-obsidian-950 border-2 border-sky-400 text-center space-y-3 shadow-2xl';
+                    } else {
+                        personalBadge.textContent = '💀 DEFEAT // あなたの敗北…';
+                        personalBadge.className = 'inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-widest uppercase bg-rose-500/25 text-rose-300 border border-rose-400/50';
+                        summaryCard.className = 'p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-obsidian-950 via-rose-950/30 to-obsidian-950 border-2 border-rose-500 text-center space-y-3 shadow-2xl';
+                    }
+                }
 
                 const reveal = document.getElementById('result-roles-reveal');
                 reveal.innerHTML = playersArr.map(p => {
                     const rm = ROLES_META[p.role] || { name: '不明', badgeClass: 'bg-zinc-800 text-zinc-300' };
+                    const stateLabel = p.alive ? '生存' : (p.deathReason === 'attacked' ? '💀 死亡' : '🚪 脱落');
                     return `
-                        <div class="p-2.5 rounded-xl bg-obsidian-950 border border-zinc-800 flex items-center justify-between gap-2">
+                        <div class="p-3 rounded-xl bg-obsidian-950 border border-zinc-800 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2 min-w-0">
-                                <img src="${p.avatarUrl}" class="w-7 h-7 rounded-lg object-cover">
-                                <span class="text-xs font-bold text-white truncate">${escapeHtml(p.nickname)}</span>
+                                <img src="${p.avatarUrl}" class="w-8 h-8 rounded-lg object-cover shrink-0">
+                                <div class="min-w-0">
+                                    <div class="text-xs font-bold text-white truncate">${escapeHtml(p.nickname)}</div>
+                                    <div class="text-[10px] ${p.alive ? 'text-emerald-400' : 'text-zinc-400'}">${stateLabel}</div>
+                                </div>
                             </div>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded ${rm.badgeClass} shrink-0">${rm.name}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded ${rm.badgeClass} shrink-0">${rm.name}</span>
                         </div>
                     `;
                 }).join('');
@@ -2875,22 +2797,26 @@
 
             const pGrid = document.getElementById('room-players-grid');
             pGrid.innerHTML = playersArr.map(p => {
-                const isDeclared = r.status === 'day' && r.ecoDeclarations?.[p.uid];
+                let statusHtml = '<span class="text-[11px] font-bold text-emerald-400">● 生存</span>';
+                if (!p.alive) {
+                    if (p.deathReason === 'attacked') {
+                        statusHtml = '<span class="text-[11px] font-extrabold text-rose-500">💀 死亡（襲撃）</span>';
+                    } else {
+                        statusHtml = '<span class="text-[11px] font-extrabold text-amber-400">🚪 脱落（追放）</span>';
+                    }
+                }
                 return `
                     <div class="p-3 rounded-xl border transition relative ${
-                        !p.alive ? 'bg-obsidian-950/40 border-zinc-900 opacity-50 grayscale' :
+                        !p.alive ? 'bg-obsidian-950/40 border-zinc-900 opacity-60' :
                         'bg-obsidian-950 border-zinc-800'
                     }">
                         <div class="flex items-center gap-2.5">
-                            <img src="${p.avatarUrl}" class="w-10 h-10 rounded-xl object-cover border border-zinc-700 shrink-0">
+                            <img src="${p.avatarUrl}" class="w-10 h-10 rounded-xl object-cover border border-zinc-700 shrink-0 ${!p.alive ? 'grayscale' : ''}">
                             <div class="min-w-0 flex-1">
                                 <div class="text-[9px] font-bold text-neonpink-400 truncate">${escapeHtml(p.equippedTitle || '住民')}</div>
                                 <div class="text-xs font-bold text-white truncate">${escapeHtml(p.nickname)}</div>
                                 <div class="flex items-center gap-1 mt-0.5">
-                                    <span class="text-[10px] font-bold ${p.alive ? 'text-emerald-400' : 'text-rose-500'}">
-                                        ${p.alive ? '● 生存' : '✕ 脱落'}
-                                    </span>
-                                    ${isDeclared ? `<span class="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-bold">エコ済</span>` : ''}
+                                    ${statusHtml}
                                 </div>
                             </div>
                         </div>
